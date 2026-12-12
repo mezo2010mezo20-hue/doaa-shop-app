@@ -269,6 +269,28 @@
     padding: 12px;
     margin-bottom: 14px;
   }
+  .shift-banner {
+    background: linear-gradient(135deg, #eff6ff, #f0fdfa);
+    border: 1.5px solid #bfdbfe;
+    border-radius: 14px;
+    padding: 12px 15px;
+    margin-bottom: 16px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    box-shadow: var(--shadow);
+  }
+  .barcode-visual {
+    display: inline-block;
+    padding: 4px 10px;
+    background: repeating-linear-gradient(90deg, #0f172a 0px, #0f172a 2px, #fff 2px, #fff 4px, #0f172a 4px, #0f172a 7px, #fff 7px, #fff 9px);
+    height: 28px;
+    min-width: 90px;
+    border-radius: 4px;
+    vertical-align: middle;
+  }
   .alert-banner {
     background: var(--danger-soft);
     border: 1.5px solid #fca5a5;
@@ -304,7 +326,7 @@
     <h1>مكتبة وخردوات الدعاء</h1>
     <p class="sub">نظام إدارة المبيعات والمخزون والخدمات والعمال (يعمل محلياً)</p>
     <div class="field">
-      <label for="loginUser">اسم المستخدم أو كود العامل (ADMIN / W1 / W2)</label>
+      <label for="loginUser">اسم المستخدم أو باركود العامل (ADMIN / W1 / W2)</label>
       <input id="loginUser" type="text" placeholder="مثال: mezo أو omnia أو W1" autocomplete="off">
     </div>
     <div class="field">
@@ -353,7 +375,7 @@
       </button>
       <button type="button" class="icon-tile admin-only" data-tab="staff" onclick="switchTab('staff')">
         <span class="tile-ico">👥</span>
-        <span class="tile-lbl">العمال والحضور</span>
+        <span class="tile-lbl">العمال والحضور والقبض</span>
       </button>
       <button type="button" class="icon-tile admin-only" data-tab="camera" onclick="switchTab('camera')">
         <span class="tile-ico">📹</span>
@@ -367,6 +389,17 @@
   </div>
 
   <main>
+    <!-- شريط وردية العامل التلقائي -->
+    <div id="workerShiftBanner" class="shift-banner hidden">
+      <div>
+        <strong id="shiftStatusText" style="color:var(--primary-dark);">⏱️ وردية العمل نشطة</strong>
+        <div id="shiftTimeSub" style="font-size:12px; color:var(--muted);"></div>
+      </div>
+      <div class="row-actions">
+        <button type="button" class="btn-warning" onclick="workerSelfCheckout()">⏹️ تسجيل انصراف الآن</button>
+      </div>
+    </div>
+
     <!-- تنبيه نقص المخزون -->
     <div id="lowStockBanner" class="alert-banner hidden"></div>
 
@@ -722,50 +755,91 @@
       </div>
     </section>
 
-    <!-- تبويب العمال والحضور (للمالك فقط) -->
+    <!-- تبويب العمال والحضور وحساب القبض (للمالك فقط) -->
     <section id="tab-staff" class="tab-panel admin-only hidden">
       <div class="grid-2">
         <div class="card">
-          <h3>👥 تسجيل حضور / انصراف عامل</h3>
+          <h3>👥 تسجيل حضور / انصراف بالباركود أو الاختيار</h3>
           <div class="field">
-            <label for="attStaffSelect">اختر العامل</label>
+            <label for="workerBarcodeScan">امسح باركود العامل (W1 / W2) أو اضغط Enter</label>
+            <div class="row-actions">
+              <input id="workerBarcodeScan" type="text" placeholder="مثال: W1 أو W2" onkeydown="handleWorkerBarcodeEnter(event)">
+              <button type="button" class="btn-light" onclick="toggleWorkerScanner()">📷 مسح كارت العامل</button>
+            </div>
+            <video id="workerScanVideo" class="hidden" autoplay playsinline muted></video>
+          </div>
+          <div class="field">
+            <label for="attStaffSelect">أو اختر العامل يدوياً</label>
             <select id="attStaffSelect"></select>
           </div>
           <div class="row-actions">
-            <button class="btn-accent" onclick="recordAttendance('حضور')">تسجيل حضور</button>
-            <button class="btn-warning" onclick="recordAttendance('انصراف')">تسجيل انصراف</button>
+            <button class="btn-accent" onclick="recordAttendance('حضور')">✅ تسجيل حضور (بدء الوقت)</button>
+            <button class="btn-warning" onclick="recordAttendance('انصراف')">⏹️ تسجيل انصراف (حساب الوقت)</button>
           </div>
           <div id="attMsg" class="msg-box hidden"></div>
         </div>
 
         <div class="card">
-          <h3>حسابات العمال</h3>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>الاسم</th>
-                  <th>المستخدم</th>
-                  <th>الباركود</th>
-                  <th>الصلاحية</th>
-                </tr>
-              </thead>
-              <tbody id="staffAccountsTable"></tbody>
-            </table>
+          <h3>💰 حساب ساعات العمل الشهرية والقبض وطباعة الوصل</h3>
+          <div class="grid-2" style="gap:10px;">
+            <div class="field">
+              <label for="payWorkerSelect">العامل</label>
+              <select id="payWorkerSelect" onchange="renderPayrollSummary()"></select>
+            </div>
+            <div class="field">
+              <label for="payMonthInput">الشهر</label>
+              <input id="payMonthInput" type="month" onchange="renderPayrollSummary()">
+            </div>
           </div>
+          <div class="grid-2" style="gap:10px;">
+            <div class="field">
+              <label for="payHourlyRate">سعر الساعة (ج.م)</label>
+              <div class="row-actions">
+                <input id="payHourlyRate" type="number" step="0.5" min="0" value="25" oninput="renderPayrollSummary()">
+                <button type="button" class="btn-light" onclick="saveWorkerHourlyRate()">حفظ السعر</button>
+              </div>
+            </div>
+            <div class="field">
+              <label for="payBonusInput">إضافي / حافز أو خصم (ج.م)</label>
+              <input id="payBonusInput" type="number" step="1" value="0" oninput="renderPayrollSummary()">
+            </div>
+          </div>
+          <div id="payrollSummaryBox" style="background:#f8fafc; border:1.5px solid var(--border); border-radius:12px; padding:12px; margin-bottom:12px; font-size:13px;"></div>
+          <button type="button" class="btn-primary" style="width:100%;" onclick="printSalaryReceipt()">🖨️ طباعة وصل القبض بالتفاصيل</button>
         </div>
       </div>
 
       <div class="card">
-        <h3>سجل الحضور والانصراف</h3>
+        <h3>🪪 بطاقات وباركود العمال</h3>
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
-                <th>التاريخ والوقت</th>
+                <th>الاسم</th>
+                <th>المستخدم</th>
+                <th>كود الباركود</th>
+                <th>شكل الباركود</th>
+                <th>سعر الساعة</th>
+                <th>طباعة الكارت</th>
+              </tr>
+            </thead>
+            <tbody id="staffAccountsTable"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>⏱️ سجل الحضور والانصراف وساعات العمل المحسوبة</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>التاريخ</th>
                 <th>العامل</th>
                 <th>الكود</th>
                 <th>الحركة</th>
+                <th>الوقت</th>
+                <th>مدة الوردية المحسوبة</th>
               </tr>
             </thead>
             <tbody id="attendanceTable"></tbody>
@@ -882,9 +956,9 @@ const STORAGE_KEY = "doaa_shop_system_v2";
 const SESSION_KEY = "doaa_shop_session_v2";
 
 const DEFAULT_USERS = [
-  { id: "u_admin", name: "ميزو (المالك)", username: "mezo", pass: "mezo.mezo.20", code: "ADMIN", role: "admin" },
-  { id: "u_w1", name: "أمنية", username: "omnia", pass: "kookoo", code: "W1", role: "staff" },
-  { id: "u_w2", name: "دنيا", username: "donya", pass: "202020", code: "W2", role: "staff" }
+  { id: "u_admin", name: "ميزو (المالك)", username: "mezo", pass: "mezo.mezo.20", code: "ADMIN", role: "admin", hourlyRate: 0 },
+  { id: "u_w1", name: "أمنية", username: "omnia", pass: "kookoo", code: "W1", role: "staff", hourlyRate: 25 },
+  { id: "u_w2", name: "دنيا", username: "donya", pass: "202020", code: "W2", role: "staff", hourlyRate: 25 }
 ];
 
 const DEFAULT_PRODUCTS = [
@@ -917,8 +991,12 @@ function loadState() {
       return init;
     }
     const parsed = JSON.parse(raw);
+    const users = Array.isArray(parsed.users) && parsed.users.length ? parsed.users : DEFAULT_USERS;
+    users.forEach(u => {
+      if (typeof u.hourlyRate !== "number") u.hourlyRate = u.role === "staff" ? 25 : 0;
+    });
     return {
-      users: Array.isArray(parsed.users) && parsed.users.length ? parsed.users : DEFAULT_USERS,
+      users,
       products: Array.isArray(parsed.products) ? parsed.products : DEFAULT_PRODUCTS,
       invoices: Array.isArray(parsed.invoices) ? parsed.invoices : [],
       services: Array.isArray(parsed.services) ? parsed.services : [],
@@ -945,11 +1023,28 @@ let lastAddedBarcode = null;
 let camStream = null;
 let scanStream = null;
 let scanTimer = null;
+let workerScanStream = null;
+let workerScanTimer = null;
 let mediaRecorder = null;
 let recChunks = [];
 
 function nowStr() {
   return new Date().toLocaleString("ar-EG");
+}
+
+function getMonthKey(ts) {
+  const d = ts ? new Date(ts) : new Date();
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, "0");
+  return `${y}-${m}`;
+}
+
+function formatDurationMs(ms) {
+  if (!ms || ms <= 0) return "0 س 0 د";
+  const totalMins = Math.round(ms / 60000);
+  const hrs = Math.floor(totalMins / 60);
+  const mins = totalMins % 60;
+  return `${hrs} س و ${mins} د`;
 }
 
 function fmtMoney(n) {
@@ -969,6 +1064,53 @@ function clearLoginInputs() {
   const pEl = document.getElementById("loginPass");
   if (uEl) uEl.value = "";
   if (pEl) pEl.value = "";
+}
+
+function autoRecordWorkerLogin(worker) {
+  if (!worker || worker.role !== "staff") return;
+  const openShift = state.attendance.find(a => a.workerId === worker.id && a.action === "حضور" && !a.closed);
+  if (!openShift) {
+    const nowTs = Date.now();
+    state.attendance.unshift({
+      id: "ATT-" + nowTs,
+      date: nowStr(),
+      timestamp: nowTs,
+      monthKey: getMonthKey(nowTs),
+      workerId: worker.id,
+      workerName: worker.name,
+      workerCode: worker.code,
+      action: "حضور",
+      closed: false,
+      durationMs: 0
+    });
+    saveState(state);
+  }
+}
+
+function closeOpenWorkerShift(worker) {
+  if (!worker || worker.role !== "staff") return null;
+  const openShift = state.attendance.find(a => a.workerId === worker.id && a.action === "حضور" && !a.closed);
+  const nowTs = Date.now();
+  let durationMs = 0;
+  if (openShift && openShift.timestamp) {
+    durationMs = Math.max(0, nowTs - openShift.timestamp);
+    openShift.closed = true;
+    openShift.checkoutTs = nowTs;
+    openShift.durationMs = durationMs;
+  }
+  state.attendance.unshift({
+    id: "ATT-" + (nowTs + 1),
+    date: nowStr(),
+    timestamp: nowTs,
+    monthKey: getMonthKey(nowTs),
+    workerId: worker.id,
+    workerName: worker.name,
+    workerCode: worker.code,
+    action: "انصراف",
+    durationMs
+  });
+  saveState(state);
+  return durationMs;
 }
 
 function handleLogin() {
@@ -991,12 +1133,21 @@ function handleLogin() {
   sessionStorage.setItem(SESSION_KEY, found.id);
   document.getElementById("loginMsg").classList.add("hidden");
   clearLoginInputs();
+
+  if (found.role === "staff") {
+    autoRecordWorkerLogin(found);
+  }
+
   enterApp();
 }
 
 function logout() {
   stopCamera();
   stopPosScanner();
+  stopWorkerScanner();
+  if (currentUser && currentUser.role === "staff") {
+    closeOpenWorkerShift(currentUser);
+  }
   currentUser = null;
   cart = [];
   lastAddedBarcode = null;
@@ -1004,6 +1155,33 @@ function logout() {
   clearLoginInputs();
   document.getElementById("appScreen").classList.add("hidden");
   document.getElementById("loginScreen").classList.remove("hidden");
+}
+
+function workerSelfCheckout() {
+  if (!currentUser || currentUser.role !== "staff") return;
+  const dur = closeOpenWorkerShift(currentUser);
+  renderWorkerShiftBanner();
+  alert(`تم تسجيل انصرافك بنجاح (${currentUser.name}). مدة الوردية: ${formatDurationMs(dur)}`);
+}
+
+function renderWorkerShiftBanner() {
+  const banner = document.getElementById("workerShiftBanner");
+  if (!banner) return;
+  if (!currentUser || currentUser.role !== "staff") {
+    banner.classList.add("hidden");
+    return;
+  }
+  banner.classList.remove("hidden");
+  const openShift = state.attendance.find(a => a.workerId === currentUser.id && a.action === "حضور" && !a.closed);
+  const stText = document.getElementById("shiftStatusText");
+  const subText = document.getElementById("shiftTimeSub");
+  if (openShift) {
+    stText.textContent = `⏱️ ورديتك مفتوحة الآن (${currentUser.name} - باركود: ${currentUser.code})`;
+    subText.textContent = `تم تسجيل الحضور تلقائياً عند الدخول: ${openShift.date} — سيتم حساب ساعات العمل تلقائياً عند الانصراف أو الخروج.`;
+  } else {
+    stText.textContent = `✅ تم تسجيل انصرافك لليوم (${currentUser.name})`;
+    subText.textContent = "يمكنك تسجيل الدخول مجدداً لبدء وردية جديدة.";
+  }
 }
 
 function enterApp() {
@@ -1026,6 +1204,10 @@ function enterApp() {
   const thrInput = document.getElementById("lowStockThreshold");
   if (thrInput) thrInput.value = state.lowStockThreshold;
 
+  const payMonth = document.getElementById("payMonthInput");
+  if (payMonth && !payMonth.value) payMonth.value = getMonthKey();
+
+  renderWorkerShiftBanner();
   switchTab("pos");
   renderAll();
 }
@@ -1037,6 +1219,7 @@ function switchTab(tabName) {
   }
   if (tabName !== "camera") stopCamera();
   if (tabName !== "pos") stopPosScanner();
+  if (tabName !== "staff") stopWorkerScanner();
 
   document.querySelectorAll(".tab-panel").forEach(p => p.classList.add("hidden"));
   document.querySelectorAll(".icon-tile").forEach(b => b.classList.remove("active"));
@@ -1060,6 +1243,7 @@ function getVisibleServices() {
 }
 
 function renderAll() {
+  renderWorkerShiftBanner();
   renderLowStockAlert();
   renderProductsList();
   renderCart();
@@ -1713,231 +1897,155 @@ function renderInventoryAndReps() {
   }
 }
 
-function renderStaffAndAttendance() {
-  const sel = document.getElementById("attStaffSelect");
-  const accBody = document.getElementById("staffAccountsTable");
-  const attBody = document.getElementById("attendanceTable");
-  if (!sel || !accBody || !attBody) return;
+/* ====== باركود العمال وحساب ساعات العمل والقبض (للمالك فقط) ====== */
 
-  const workers = state.users.filter(u => u.role === "staff");
-  sel.innerHTML = workers.map(w => `<option value="${w.id}">${w.name} (${w.code})</option>`).join("");
-
-  accBody.innerHTML = state.users.map(u => `
-    <tr>
-      <td>${u.name}</td>
-      <td>${u.username}</td>
-      <td>${u.code}</td>
-      <td>${u.role === "admin" ? "مالك" : "عامل"}</td>
-    </tr>
-  `).join("");
-
-  attBody.innerHTML = state.attendance.length ? state.attendance.map(a => `
-    <tr>
-      <td>${a.date}</td>
-      <td>${a.workerName}</td>
-      <td>${a.workerCode}</td>
-      <td><span class="badge ${a.action === "حضور" ? "b-ok" : "b-warn"}">${a.action}</span></td>
-    </tr>
-  `).join("") : `<tr><td colspan="4" style="text-align:center; color:var(--muted);">لا توجد سجلات حضور.</td></tr>`;
+function handleWorkerBarcodeEnter(e) {
+  if (e.key !== "Enter") return;
+  e.preventDefault();
+  const code = (document.getElementById("workerBarcodeScan")?.value || "").trim().toUpperCase();
+  if (!code) return;
+  const worker = state.users.find(u => u.role === "staff" && u.code.toUpperCase() === code);
+  if (!worker) {
+    showMsg("attMsg", `كود باركود غير مطابق لأي عامل (${code}).`, true);
+    return;
+  }
+  document.getElementById("attStaffSelect").value = worker.id;
+  document.getElementById("workerBarcodeScan").value = "";
+  const hasOpen = state.attendance.some(a => a.workerId === worker.id && a.action === "حضور" && !a.closed);
+  recordAttendance(hasOpen ? "انصراف" : "حضور");
 }
 
-function recordAttendance(action) {
-  const workerId = document.getElementById("attStaffSelect").value;
+async function toggleWorkerScanner() {
+  if (currentUser?.role !== "admin") return;
+  if (workerScanStream) {
+    stopWorkerScanner();
+    return;
+  }
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    showMsg("attMsg", "الكاميرا غير مدعومة في هذا المتصفح.", true);
+    return;
+  }
+  try {
+    workerScanStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" }, audio: false });
+    const vid = document.getElementById("workerScanVideo");
+    vid.srcObject = workerScanStream;
+    vid.classList.remove("hidden");
+
+    if ("BarcodeDetector" in window) {
+      const detector = new BarcodeDetector();
+      workerScanTimer = setInterval(async () => {
+        if (!vid.videoWidth) return;
+        try {
+          const codes = await detector.detect(vid);
+          if (codes && codes.length) {
+            const rawVal = (codes[0].rawValue || "").trim().toUpperCase();
+            const worker = state.users.find(u => u.role === "staff" && u.code.toUpperCase() === rawVal);
+            if (worker) {
+              document.getElementById("attStaffSelect").value = worker.id;
+              const hasOpen = state.attendance.some(a => a.workerId === worker.id && a.action === "حضور" && !a.closed);
+              recordAttendance(hasOpen ? "انصراف" : "حضور");
+              stopWorkerScanner();
+            }
+          }
+        } catch (_) {}
+      }, 450);
+    }
+  } catch (_) {
+    showMsg("attMsg", "تعذر تشغيل كاميرا مسح كارت العامل.", true);
+  }
+}
+
+function stopWorkerScanner() {
+  if (workerScanTimer) {
+    clearInterval(workerScanTimer);
+    workerScanTimer = null;
+  }
+  if (workerScanStream) {
+    workerScanStream.getTracks().forEach(t => t.stop());
+    workerScanStream = null;
+  }
+  const vid = document.getElementById("workerScanVideo");
+  if (vid) {
+    vid.srcObject = null;
+    vid.classList.add("hidden");
+  }
+}
+
+function printWorkerBadge(workerId) {
   const w = state.users.find(u => u.id === workerId);
   if (!w) return;
+  const win = window.open("", "_blank", "width=340,height=420");
+  if (!win) return;
+  win.document.write(`
+    <html dir="rtl"><head><title>كارت العامل - ${w.name}</title>
+    <style>
+      body{font-family:Tahoma,Arial;padding:20px;text-align:center;}
+      .card{border:2px solid #1e3a8a;border-radius:14px;padding:18px;max-width:260px;margin:auto;}
+      .bars{height:48px;margin:14px auto;width:190px;background:repeating-linear-gradient(90deg,#000 0px,#000 3px,#fff 3px,#fff 6px,#000 6px,#000 10px,#fff 10px,#fff 13px);}
+    </style></head><body>
+    <div class="card">
+      <h3 style="margin:0;color:#1e3a8a;">مكتبة وخردوات الدعاء</h3>
+      <p style="font-size:12px;color:#555;margin:4px 0 12px;">بطاقة حضور وانصراف موظف</p>
+      <h2 style="margin:6px 0;">${w.name}</h2>
+      <div class="bars"></div>
+      <div style="font-size:18px;font-weight:bold;letter-spacing:3px;">${w.code}</div>
+      <p style="font-size:11px;color:#666;margin-top:10px;">اسم المستخدم: ${w.username}</p>
+    </div>
+    <script>window.print();<\/script>
+    </body></html>
+  `);
+  win.document.close();
+}
 
-  state.attendance.unshift({
-    date: nowStr(),
-    workerId: w.id,
-    workerName: w.name,
-    workerCode: w.code,
-    action
-  });
+function saveWorkerHourlyRate() {
+  if (currentUser?.role !== "admin") return;
+  const workerId = document.getElementById("payWorkerSelect")?.value;
+  const rate = parseFloat(document.getElementById("payHourlyRate")?.value) || 0;
+  const w = state.users.find(u => u.id === workerId);
+  if (!w) return;
+  w.hourlyRate = rate;
   saveState(state);
   renderStaffAndAttendance();
-  showMsg("attMsg", `تم تسجيل "${action}" للعامل ${w.name}.`);
+  showMsg("attMsg", `تم حفظ سعر الساعة للعامل ${w.name} (${fmtMoney(rate)} / ساعة).`);
 }
 
-async function startCamera() {
-  if (currentUser?.role !== "admin") return;
-  stopCamera();
-  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-    alert("الكاميرا غير مدعومة في هذا المتصفح أو تتطلب HTTPS");
-    return;
-  }
-  const facing = document.getElementById("camFacing").value || "environment";
-  try {
-    camStream = await navigator.mediaDevices.getUserMedia({
-      video: { facingMode: { ideal: facing } },
-      audio: true
-    });
-    document.getElementById("camVideo").srcObject = camStream;
-  } catch (e) {
-    alert("تعذر تشغيل الكاميرا. تأكد من السماح بالصلاحية من إعدادات المتصفح.");
-  }
-}
-
-function startRecording() {
-  if (currentUser?.role !== "admin" || !camStream) {
-    alert("شغّل الكاميرا أولاً.");
-    return;
-  }
-  recChunks = [];
-  mediaRecorder = new MediaRecorder(camStream);
-  mediaRecorder.ondataavailable = e => {
-    if (e.data && e.data.size > 0) recChunks.push(e.data);
-  };
-  mediaRecorder.onstop = () => {
-    const blob = new Blob(recChunks, { type: "video/webm" });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = "doaa-cam-" + Date.now() + ".webm";
-    link.textContent = "تحميل مقطع الفيديو المسجل";
-    link.style.display = "block";
-    link.style.marginTop = "6px";
-    document.getElementById("camClips").prepend(link);
-  };
-  mediaRecorder.start();
-}
-
-function stopRecording() {
-  if (mediaRecorder && mediaRecorder.state !== "inactive") {
-    mediaRecorder.stop();
-  }
-}
-
-function stopCamera() {
-  stopRecording();
-  if (camStream) {
-    camStream.getTracks().forEach(t => t.stop());
-    camStream = null;
-  }
-  const vid = document.getElementById("camVideo");
-  if (vid) vid.srcObject = null;
-}
-
-function computeTotals() {
-  const visInv = getVisibleInvoices();
-  const visSrv = getVisibleServices();
-
-  const sales = visInv
-    .filter(i => i.status !== "مرتجع")
-    .reduce((acc, i) => acc + (Number(i.total) || 0), 0);
-
-  const profit = visInv
-    .filter(i => i.status !== "مرتجع")
-    .reduce((acc, i) => acc + (Number(i.profit) || 0), 0);
-
-  const returnsTotal = visInv
-    .filter(i => i.status === "مرتجع")
-    .reduce((acc, i) => acc + (Number(i.total) || 0), 0);
-
-  const servicesTotal = visSrv
-    .reduce((acc, s) => acc + (Number(s.amount) || 0) + (Number(s.fee) || 0), 0);
-
-  const net = sales + servicesTotal;
-  return { sales, profit, returnsTotal, servicesTotal, net };
-}
-
-function renderClosingStats() {
-  const t = computeTotals();
-  const isAdmin = currentUser?.role === "admin";
-  document.getElementById("statSales").textContent = fmtMoney(t.sales);
-  document.getElementById("statServices").textContent = fmtMoney(t.servicesTotal);
-  document.getElementById("statReturns").textContent = fmtMoney(t.returnsTotal);
-  document.getElementById("statNet").textContent = fmtMoney(t.net);
-
-  const pVal = document.getElementById("ownerProfitVal");
-  if (pVal && isAdmin) {
-    pVal.textContent = fmtMoney(t.profit);
-  }
-
-  const cBody = document.getElementById("closingsTable");
-  if (!cBody) return;
-  cBody.innerHTML = state.closings.length ? state.closings.map(c => `
-    <tr>
-      <td>${c.date}</td>
-      <td>${c.byName}</td>
-      <td>${fmtMoney(c.sales)}</td>
-      <td>${fmtMoney(c.servicesTotal)}</td>
-      <td>${fmtMoney(c.returnsTotal)}</td>
-      <td>${fmtMoney(c.net)}</td>
-      <td class="admin-only ${isAdmin ? "" : "hidden"}">${fmtMoney(c.profit || 0)}</td>
-      <td>${c.note}</td>
-    </tr>
-  `).join("") : `<tr><td colspan="${isAdmin ? 8 : 7}" style="text-align:center; color:var(--muted);">لم يتم تقفيل أي يوم بعد.</td></tr>`;
-}
-
-function closeDay() {
-  const t = computeTotals();
-  const note = document.getElementById("closeNote").value.trim() || "-";
-  state.closings.unshift({
-    date: nowStr(),
-    byName: currentUser.name,
-    sales: t.sales,
-    servicesTotal: t.servicesTotal,
-    returnsTotal: t.returnsTotal,
-    net: t.net,
-    profit: t.profit,
-    note
+function getWorkerMonthlyPayrollData(workerId, monthKey) {
+  const w = state.users.find(u => u.id === workerId);
+  const logs = state.attendance.filter(a => {
+    const mk = a.monthKey || (a.timestamp ? getMonthKey(a.timestamp) : getMonthKey());
+    return a.workerId === workerId && mk === monthKey;
   });
-  saveState(state);
-  document.getElementById("closeNote").value = "";
-  renderClosingStats();
-  showMsg("closeMsg", "تم حفظ تقفيل اليوم بنجاح.");
-}
 
-function exportBackup() {
-  const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json;charset=utf-8" });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = "doaa_backup_" + new Date().toISOString().slice(0, 10) + ".json";
-  a.click();
-  URL.revokeObjectURL(url);
-  showMsg("backupMsg", "تم تصدير ملف النسخة الاحتياطية بنجاح.");
-}
-
-function importBackup(event) {
-  const file = event.target.files?.[0];
-  if (!file) return;
-  const reader = new FileReader();
-  reader.onload = () => {
-    try {
-      const data = JSON.parse(reader.result);
-      if (!data || typeof data !== "object") throw new Error("ملف غير صالح");
-      state = {
-        users: Array.isArray(data.users) && data.users.length ? data.users : DEFAULT_USERS,
-        products: Array.isArray(data.products) ? data.products : DEFAULT_PRODUCTS,
-        invoices: Array.isArray(data.invoices) ? data.invoices : [],
-        services: Array.isArray(data.services) ? data.services : [],
-        reps: Array.isArray(data.reps) ? data.reps : [],
-        attendance: Array.isArray(data.attendance) ? data.attendance : [],
-        closings: Array.isArray(data.closings) ? data.closings : [],
-        lowStockThreshold: Number(data.lowStockThreshold) > 0 ? Number(data.lowStockThreshold) : 5
-      };
-      saveState(state);
-      renderAll();
-      showMsg("backupMsg", "تم استرجاع النسخة الاحتياطية بنجاح.");
-    } catch (err) {
-      showMsg("backupMsg", "تعذر استرجاع الملف: تأكد أنه ملف JSON صحيح.", true);
-    }
-    event.target.value = "";
-  };
-  reader.readAsText(file, "utf-8");
-}
-
-(function initSession() {
-  const savedUserId = sessionStorage.getItem(SESSION_KEY);
-  if (savedUserId) {
-    const found = state.users.find(u => u.id === savedUserId);
-    if (found) {
-      currentUser = found;
-      enterApp();
-    }
+  const completedShifts = logs.filter(a => a.action === "انصراف" && (a.durationMs || 0) > 0);
+  const openShift = logs.find(a => a.action === "حضور" && !a.closed);
+  let totalMs = completedShifts.reduce((acc, a) => acc + (Number(a.durationMs) || 0), 0);
+  if (openShift && openShift.timestamp) {
+    totalMs += Math.max(0, Date.now() - openShift.timestamp);
   }
-})();
-</script>
-</body>
-</html>
+  const totalHours = totalMs / 3600000;
+  const rate = Number(document.getElementById("payHourlyRate")?.value ?? w?.hourlyRate ?? 0);
+  const bonus = Number(document.getElementById("payBonusInput")?.value ?? 0);
+  const basePay = totalHours * rate;
+  const netPay = Math.max(0, basePay + bonus);
+
+  return {
+    worker: w,
+    monthKey,
+    logs,
+    completedShifts,
+    totalMs,
+    totalHours,
+    rate,
+    bonus,
+    basePay,
+    netPay
+  };
+}
+
+function renderPayrollSummary() {
+  const box = document.getElementById("payrollSummaryBox");
+  const wSel = document.getElementById("payWorkerSelect");
+  const mInp = document.getElementById("payMonthInput");
+  if (!box || !wSel || !mInp) return;
+
+  const worker
