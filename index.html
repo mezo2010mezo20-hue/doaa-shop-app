@@ -10,13 +10,11 @@
     --card: #ffffff;
     --primary: #1d4ed8;
     --primary-dark: #1e3a8a;
-    --primary-soft: #eff6ff;
     --accent: #0d9488;
     --accent-soft: #f0fdfa;
     --danger: #dc2626;
     --danger-soft: #fef2f2;
     --warning: #d97706;
-    --warning-soft: #fffbeb;
     --success: #16a34a;
     --success-soft: #f0fdf4;
     --text: #0f172a;
@@ -74,7 +72,6 @@
   }
   label { display: block; font-size: 12.5px; font-weight: 700; margin-bottom: 5px; color: #334155; }
 
-  /* Login */
   .login-wrap {
     min-height: 100vh;
     display: flex;
@@ -107,7 +104,6 @@
   .login-card p.sub { margin: 0 0 18px; text-align: center; color: var(--muted); font-size: 13px; }
   .field { margin-bottom: 12px; }
 
-  /* Top Bar */
   header {
     background: #ffffff;
     border-bottom: 1px solid var(--border);
@@ -134,7 +130,6 @@
     font-weight: 700;
   }
 
-  /* Module Switcher */
   .modules-bar {
     max-width: 1340px;
     margin: 12px auto 0;
@@ -160,7 +155,6 @@
 
   main { max-width: 1340px; margin: 12px auto; padding: 0 14px 48px; }
 
-  /* POS Layout matching reference screen */
   .pos-shell {
     display: grid;
     grid-template-columns: 390px 1fr;
@@ -245,7 +239,6 @@
     gap: 7px;
   }
 
-  /* Catalog / Visual Categories Panel */
   .catalog-panel {
     background: #fff;
     border: 1px solid var(--border);
@@ -407,7 +400,6 @@
 </head>
 <body>
 
-<!-- شاشة تسجيل الدخول -->
 <div id="loginScreen" class="login-wrap">
   <div class="login-card">
     <div class="login-logo">🏪</div>
@@ -421,7 +413,7 @@
       <label for="loginPass">كلمة المرور</label>
       <input id="loginPass" type="password" placeholder="أدخل كلمة المرور" autocomplete="new-password">
     </div>
-    <button class="btn-primary" style="width:100%; padding:12px;" onclick="handleLogin()">دخول إلى النظام</button>
+    <button type="button" id="loginSubmitBtn" class="btn-primary" style="width:100%; padding:12px;">دخول إلى النظام</button>
     <div id="loginMsg" class="msg-box msg-err hidden"></div>
     <div style="margin-top:16px; font-size:12px; color:var(--muted); background:#f8fafc; padding:12px; border-radius:12px; border:1px solid var(--border);">
       <div><strong>المالك:</strong> mezo | <strong>كود:</strong> ADMIN</div>
@@ -431,7 +423,6 @@
   </div>
 </div>
 
-<!-- التطبيق الرئيسي -->
 <div id="appScreen" class="hidden">
   <header>
     <div class="brand-group">
@@ -442,11 +433,10 @@
     <div class="row-actions">
       <span id="currentUserBadge" class="user-pill"></span>
       <a id="waLinkBtn" href="https://wa.me/20122083142" target="_blank" rel="noopener" style="background:#16a34a;color:#fff;padding:7px 12px;border-radius:10px;text-decoration:none;font-size:12.5px;font-weight:700;">واتساب المالك</a>
-      <button class="btn-light" onclick="logout()">خروج</button>
+      <button type="button" class="btn-light" onclick="logout()">خروج</button>
     </div>
   </header>
 
-  <!-- أزرار الأقسام الرئيسية -->
   <div id="mainNav" class="modules-bar">
     <button type="button" class="mod-btn active" data-tab="pos" onclick="switchTab('pos')">🛒 الكاشير والأقسام</button>
     <button type="button" class="mod-btn" data-tab="services" onclick="switchTab('services')">📱 الدفع الإلكتروني وفودافون كاش</button>
@@ -458,7 +448,6 @@
   </div>
 
   <main>
-    <!-- شريط وردية العامل التلقائي -->
     <div id="workerShiftBanner" class="shift-banner hidden">
       <div>
         <strong id="shiftStatusText" style="color:var(--primary-dark);">⏱️ وردية العمل نشطة</strong>
@@ -469,13 +458,10 @@
       </div>
     </div>
 
-    <!-- تنبيه نقص المخزون -->
     <div id="lowStockBanner" class="alert-banner hidden"></div>
 
-    <!-- تبويب الكاشير والأقسام المصورة -->
     <section id="tab-pos" class="tab-panel">
       <div class="pos-shell">
-        <!-- العمود الأيمن/الأيسر للفاتورة الحالية ولوحة الأرقام -->
         <div class="receipt-panel">
           <div class="receipt-top">
             <div>
@@ -545,7 +531,6 @@
           <div id="posMsg" class="msg-box hidden"></div>
         </div>
 
-        <!-- الجانب الرئيسي: بحث الباركود، الأقسام المصورة، والأصناف بدون باركود -->
         <div class="catalog-panel">
           <div class="catalog-toolbar">
             <div class="row-actions" style="flex:1; min-width:240px;">
@@ -562,10 +547,8 @@
 
           <video id="posScanVideo" class="hidden" autoplay playsinline muted></video>
 
-          <!-- شبكة الأقسام والأصناف بأيقونات ورسوم ملونة (بدون خضروات وفواكه) -->
           <div id="visualCategoryGrid" class="cat-tiles-grid"></div>
 
-          <!-- خانة مخصصة للأصناف التي ليس لها باركود -->
           <div class="no-barcode-box">
             <label for="noBarcodeSelect" style="color:#0f766e;">🏷️ خانة البيع للأصناف التي ليس لها باركود</label>
             <div class="row-actions" style="margin-top:6px;">
@@ -576,7 +559,6 @@
             <div id="noBarcodeQuickList" class="quick-chips"></div>
           </div>
 
-          <!-- قائمة الأصناف حسب القسم أو البحث -->
           <div class="table-wrap">
             <table>
               <thead>
@@ -597,7 +579,6 @@
       </div>
     </section>
 
-    <!-- تبويب الخدمات والدفع الإلكتروني وفودافون كاش -->
     <section id="tab-services" class="tab-panel hidden">
       <div class="grid-4">
         <div class="stat-card" style="border-top-color: var(--accent);">
@@ -646,7 +627,7 @@
               <input id="srvFee" type="number" step="0.01" min="0" value="0">
             </div>
           </div>
-          <button class="btn-primary" onclick="addServiceTx()">تسجيل العملية</button>
+          <button type="button" class="btn-primary" onclick="addServiceTx()">تسجيل العملية</button>
           <div id="srvMsg" class="msg-box hidden"></div>
         </div>
 
@@ -671,7 +652,6 @@
       </div>
     </section>
 
-    <!-- تبويب الفواتير والمرتجع -->
     <section id="tab-invoices" class="tab-panel hidden">
       <div class="card">
         <div class="row-actions" style="justify-content:space-between; margin-bottom:10px;">
@@ -699,7 +679,6 @@
       </div>
     </section>
 
-    <!-- تبويب المخزون والمناديب -->
     <section id="tab-inventory" class="tab-panel hidden">
       <div class="grid-2">
         <div class="card">
@@ -757,7 +736,7 @@
             <label for="lowStockThreshold">حد تنبيه نقص المخزون</label>
             <input id="lowStockThreshold" type="number" min="1" value="5" onchange="updateLowStockThreshold()">
           </div>
-          <button class="btn-primary" onclick="saveInventoryItem()">حفظ الصنف</button>
+          <button type="button" class="btn-primary" onclick="saveInventoryItem()">حفظ الصنف</button>
           <div id="invMsg" class="msg-box hidden"></div>
         </div>
 
@@ -782,7 +761,7 @@
             <label for="repNotes">ملاحظات</label>
             <input id="repNotes" type="text" placeholder="تفاصيل الفاتورة أو الشحنة">
           </div>
-          <button class="btn-accent" onclick="addRepLog()">تسجيل حركة المندوب</button>
+          <button type="button" class="btn-accent" onclick="addRepLog()">تسجيل حركة المندوب</button>
         </div>
       </div>
 
@@ -825,7 +804,6 @@
       </div>
     </section>
 
-    <!-- تبويب العمال والحضور وحساب القبض (للمالك فقط) -->
     <section id="tab-staff" class="tab-panel admin-only hidden">
       <div class="grid-2">
         <div class="card">
@@ -843,8 +821,8 @@
             <select id="attStaffSelect"></select>
           </div>
           <div class="row-actions">
-            <button class="btn-accent" onclick="recordAttendance('حضور')">✅ تسجيل حضور (بدء الوقت)</button>
-            <button class="btn-warning" onclick="recordAttendance('انصراف')">⏹️ تسجيل انصراف (حساب الوقت)</button>
+            <button type="button" class="btn-accent" onclick="recordAttendance('حضور')">✅ تسجيل حضور (بدء الوقت)</button>
+            <button type="button" class="btn-warning" onclick="recordAttendance('انصراف')">⏹️ تسجيل انصراف (حساب الوقت)</button>
           </div>
           <div id="attMsg" class="msg-box hidden"></div>
         </div>
@@ -877,3 +855,1623 @@
           <div id="payrollSummaryBox" style="background:#f8fafc; border:1.5px solid var(--border); border-radius:12px; padding:12px; margin-bottom:12px; font-size:13px;"></div>
           <button type="button" class="btn-primary" style="width:100%;" onclick="printSalaryReceipt()">🖨️ طباعة وصل القبض بالتفاصيل</button>
         </div>
+      </div>
+
+      <div class="card">
+        <h3>🪪 بطاقات وباركود العمال</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>الاسم</th>
+                <th>المستخدم</th>
+                <th>كود الباركود</th>
+                <th>شكل الباركود</th>
+                <th>سعر الساعة</th>
+                <th>طباعة الكارت</th>
+              </tr>
+            </thead>
+            <tbody id="staffAccountsTable"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>⏱️ سجل الحضور والانصراف وساعات العمل المحسوبة</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>التاريخ</th>
+                <th>العامل</th>
+                <th>الكود</th>
+                <th>الحركة</th>
+                <th>الوقت</th>
+                <th>مدة الوردية المحسوبة</th>
+              </tr>
+            </thead>
+            <tbody id="attendanceTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-camera" class="tab-panel admin-only hidden">
+      <div class="card">
+        <h3>📹 الكاميرا والتسجيل (للمالك فقط)</h3>
+        <div class="grid-2" style="gap:10px;">
+          <div class="field">
+            <label for="camFacing">اختيار الكاميرا</label>
+            <select id="camFacing">
+              <option value="environment">الكاميرا الخلفية</option>
+              <option value="user">الكاميرا الأمامية</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>التحكم</label>
+            <div class="row-actions">
+              <button type="button" class="btn-primary" onclick="startCamera()">تشغيل الكاميرا</button>
+              <button type="button" class="btn-light" onclick="stopCamera()">إيقاف الكاميرا</button>
+            </div>
+          </div>
+        </div>
+        <video id="camVideo" autoplay playsinline muted></video>
+        <div class="row-actions" style="margin-top:10px;">
+          <button type="button" class="btn-warning" onclick="startRecording()">بدء تسجيل فيديو</button>
+          <button type="button" class="btn-danger" onclick="stopRecording()">إيقاف وحفظ التسجيل</button>
+        </div>
+        <div id="camClips" style="margin-top:12px;"></div>
+      </div>
+    </section>
+
+    <section id="tab-closing" class="tab-panel hidden">
+      <div class="grid-4">
+        <div class="stat-card">
+          <div class="stat-lbl">إجمالي المبيعات (النطاق الظاهر)</div>
+          <div id="statSales" class="stat-val">0.00</div>
+        </div>
+        <div class="stat-card" style="border-top-color: var(--accent);">
+          <div class="stat-lbl">إجمالي الخدمات والعمولات</div>
+          <div id="statServices" class="stat-val" style="color:var(--accent);">0.00</div>
+        </div>
+        <div class="stat-card" style="border-top-color: var(--danger);">
+          <div class="stat-lbl">إجمالي المرتجع</div>
+          <div id="statReturns" class="stat-val" style="color:var(--danger);">0.00</div>
+        </div>
+        <div class="stat-card" style="border-top-color: var(--success);">
+          <div class="stat-lbl">صافي اليوم</div>
+          <div id="statNet" class="stat-val" style="color:var(--success);">0.00</div>
+        </div>
+      </div>
+
+      <div id="ownerProfitSummary" class="card admin-only hidden">
+        <h3>💰 ملخص الربحية (للمالك فقط)</h3>
+        <div id="ownerProfitVal" style="font-size:20px; font-weight:800; color:var(--success);">0.00 ج.م</div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>📊 تقفيل اليوم</h3>
+          <p style="font-size:13px; color:var(--muted);">اعتماد ملخص اليوم وحفظه في سجل التقفيالات اليومية.</p>
+          <div class="field">
+            <label for="closeNote">ملاحظات التقفيل</label>
+            <input id="closeNote" type="text" placeholder="مثال: مطابقة الدرج والكاش">
+          </div>
+          <button type="button" class="btn-primary" onclick="closeDay()">تقفيل اليوم الآن</button>
+          <div id="closeMsg" class="msg-box hidden"></div>
+        </div>
+
+        <div class="card">
+          <h3>💾 النسخ الاحتياطي والاسترجاع (JSON)</h3>
+          <p style="font-size:13px; color:var(--muted);">صدّر نسخة احتياطية كاملة من بيانات النظام أو استرجع ملف نسخة سابقة.</p>
+          <div class="row-actions" style="margin-bottom:12px;">
+            <button type="button" class="btn-accent" onclick="exportBackup()">تصدير نسخة احتياطية</button>
+            <button type="button" class="btn-light" onclick="document.getElementById('importFile').click()">استرجاع نسخة</button>
+            <input id="importFile" type="file" accept=".json,application/json" class="hidden" onchange="importBackup(event)">
+          </div>
+          <div id="backupMsg" class="msg-box hidden"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>سجل التقفيالات اليومية</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>التاريخ والوقت</th>
+                <th>المسؤول</th>
+                <th>المبيعات</th>
+                <th>الخدمات</th>
+                <th>المرتجع</th>
+                <th>الصافي</th>
+                <th class="admin-only hidden">الربح</th>
+                <th>ملاحظات</th>
+              </tr>
+            </thead>
+            <tbody id="closingsTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+const STORAGE_KEY = "doaa_shop_system_v2";
+const SESSION_KEY = "doaa_shop_session_v2";
+
+const DEFAULT_USERS = [
+  { id: "u_admin", name: "ميزو (المالك)", username: "mezo", pass: "mezo.mezo.20", code: "ADMIN", role: "admin", hourlyRate: 0 },
+  { id: "u_w1", name: "أمنية", username: "omnia", pass: "kookoo", code: "W1", role: "staff", hourlyRate: 25 },
+  { id: "u_w2", name: "دنيا", username: "donya", pass: "202020", code: "W2", role: "staff", hourlyRate: 25 }
+];
+
+const DEFAULT_PRODUCTS = [
+  { barcode: "1001", name: "كشكول سلك 100 ورقة", category: "مكتبة", price: 25, cost: 17, stock: 40, noBarcode: false },
+  { barcode: "1002", name: "قلم جاف أزرق", category: "مكتبة", price: 5, cost: 3, stock: 120, noBarcode: false },
+  { barcode: "1003", name: "سكر معبأ 1 كجم", category: "بقالة وفرط", price: 32, cost: 27, stock: 35, noBarcode: false },
+  { barcode: "1004", name: "مشبك ورق علبة", category: "خردوات", price: 12, cost: 8, stock: 18, noBarcode: false },
+  { barcode: "NB-1", name: "خردوات وأصناف سائبة (بدون باركود)", category: "خردوات", price: 10, cost: 6, stock: 25, noBarcode: true }
+];
+
+const VISUAL_CATEGORIES = [
+  {
+    name: "مكتبة",
+    bg: "#dbeafe",
+    svg: '<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#1d4ed8" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>'
+  },
+  {
+    name: "خردوات",
+    bg: "#ede9fe",
+    svg: '<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#6d28d9" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>'
+  },
+  {
+    name: "بقالة وفرط",
+    bg: "#fef3c7",
+    svg: '<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#b45309" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>'
+  },
+  {
+    name: "مشروبات وعصائر",
+    bg: "#ffedd5",
+    svg: '<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#c2410c" stroke-width="2"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg>'
+  },
+  {
+    name: "مخبوزات",
+    bg: "#fde68a",
+    svg: '<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#92400e" stroke-width="2"><path d="M12 3c-4.5 0-8 2.6-8 6 0 2.1 1.3 4 3.3 5.1L7 21h10l-.3-6.9C18.7 13 20 11.1 20 9c0-3.4-3.5-6-8-6z"/></svg>'
+  },
+  {
+    name: "ألبان وأجبان",
+    bg: "#e0f2fe",
+    svg: '<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#0369a1" stroke-width="2"><path d="M8 2h8l2 4H6l2-4z"/><rect x="6" y="6" width="12" height="16" rx="2"/></svg>'
+  },
+  {
+    name: "سناكس وحلويات",
+    bg: "#fce7f3",
+    svg: '<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#be185d" stroke-width="2"><path d="M20 12v10H4V12"/><path d="M2 7h20v5H2z"/><path d="M12 22V7"/></svg>'
+  },
+  {
+    name: "بقوليات ومعلبات",
+    bg: "#fef9c3",
+    svg: '<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#a16207" stroke-width="2"><ellipse cx="12" cy="5" rx="7" ry="3"/><path d="M5 5v14c0 1.66 3.13 3 7 3s7-1.34 7-3V5"/></svg>'
+  },
+  {
+    name: "منظفات",
+    bg: "#cffafe",
+    svg: '<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#0e7490" stroke-width="2"><path d="M10 2h4v4l3 3v11a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V9l3-3V2z"/></svg>'
+  },
+  {
+    name: "بيض",
+    bg: "#fef3c7",
+    svg: '<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#b45309" stroke-width="2"><path d="M12 3C8.5 3 6 8.5 6 13.5a6 6 0 0 0 12 0C18 8.5 15.5 3 12 3z"/></svg>'
+  },
+  {
+    name: "شاي وقهوة",
+    bg: "#f3e8ff",
+    svg: '<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#7e22ce" stroke-width="2"><path d="M18 8h1a3 3 0 0 1 0 6h-1"/><path d="M5 8h13v7a5 5 0 0 1-5 5h-3a5 5 0 0 1-5-5V8z"/></svg>'
+  },
+  {
+    name: "زيوت وسمن",
+    bg: "#ecfccb",
+    svg: '<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#4d7c0f" stroke-width="2"><path d="M7 2h10l2 5v13a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V7l2-5z"/></svg>'
+  }
+];
+
+function createDefaultState() {
+  return {
+    users: DEFAULT_USERS,
+    products: DEFAULT_PRODUCTS,
+    invoices: [],
+    services: [],
+    reps: [],
+    attendance: [],
+    closings: [],
+    lowStockThreshold: 5
+  };
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) {
+      const init = createDefaultState();
+      saveState(init);
+      return init;
+    }
+    const parsed = JSON.parse(raw);
+    const users = Array.isArray(parsed.users) && parsed.users.length ? parsed.users : DEFAULT_USERS;
+    users.forEach(u => {
+      if (typeof u.hourlyRate !== "number") u.hourlyRate = u.role === "staff" ? 25 : 0;
+    });
+    return {
+      users,
+      products: Array.isArray(parsed.products) ? parsed.products : DEFAULT_PRODUCTS,
+      invoices: Array.isArray(parsed.invoices) ? parsed.invoices : [],
+      services: Array.isArray(parsed.services) ? parsed.services : [],
+      reps: Array.isArray(parsed.reps) ? parsed.reps : [],
+      attendance: Array.isArray(parsed.attendance) ? parsed.attendance : [],
+      closings: Array.isArray(parsed.closings) ? parsed.closings : [],
+      lowStockThreshold: Number(parsed.lowStockThreshold) > 0 ? Number(parsed.lowStockThreshold) : 5
+    };
+  } catch (e) {
+    const init = createDefaultState();
+    saveState(init);
+    return init;
+  }
+}
+
+function saveState(st) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(st));
+}
+
+let state = loadState();
+let currentUser = null;
+let cart = [];
+let selectedCategory = "الكل";
+let lastAddedBarcode = null;
+let camStream = null;
+let scanStream = null;
+let scanTimer = null;
+let workerScanStream = null;
+let workerScanTimer = null;
+let mediaRecorder = null;
+let recChunks = [];
+
+function nowStr() {
+  return new Date().toLocaleString("ar-EG");
+}
+
+function getMonthKey(ts) {
+  const d = ts ? new Date(ts) : new Date();
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, "0");
+  return y + "-" + m;
+}
+
+function formatDurationMs(ms) {
+  if (!ms || ms <= 0) return "0 س 0 د";
+  const totalMins = Math.round(ms / 60000);
+  const hrs = Math.floor(totalMins / 60);
+  const mins = totalMins % 60;
+  return hrs + " س و " + mins + " د";
+}
+
+function fmtMoney(n) {
+  return (Number(n) || 0).toFixed(2) + " ج.م";
+}
+
+function showMsg(id, text, isErr) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.textContent = text;
+  el.className = "msg-box " + (isErr ? "msg-err" : "msg-ok");
+  el.classList.remove("hidden");
+}
+
+function clearLoginInputs() {
+  const uEl = document.getElementById("loginUser");
+  const pEl = document.getElementById("loginPass");
+  if (uEl) uEl.value = "";
+  if (pEl) pEl.value = "";
+}
+
+function autoRecordWorkerLogin(worker) {
+  if (!worker || worker.role !== "staff") return;
+  const openShift = state.attendance.find(a => a.workerId === worker.id && a.action === "حضور" && !a.closed);
+  if (!openShift) {
+    const nowTs = Date.now();
+    state.attendance.unshift({
+      id: "ATT-" + nowTs,
+      date: nowStr(),
+      timestamp: nowTs,
+      monthKey: getMonthKey(nowTs),
+      workerId: worker.id,
+      workerName: worker.name,
+      workerCode: worker.code,
+      action: "حضور",
+      closed: false,
+      durationMs: 0
+    });
+    saveState(state);
+  }
+}
+
+function closeOpenWorkerShift(worker) {
+  if (!worker || worker.role !== "staff") return null;
+  const openShift = state.attendance.find(a => a.workerId === worker.id && a.action === "حضور" && !a.closed);
+  const nowTs = Date.now();
+  let durationMs = 0;
+  if (openShift && openShift.timestamp) {
+    durationMs = Math.max(0, nowTs - openShift.timestamp);
+    openShift.closed = true;
+    openShift.checkoutTs = nowTs;
+    openShift.durationMs = durationMs;
+  }
+  state.attendance.unshift({
+    id: "ATT-" + (nowTs + 1),
+    date: nowStr(),
+    timestamp: nowTs,
+    monthKey: getMonthKey(nowTs),
+    workerId: worker.id,
+    workerName: worker.name,
+    workerCode: worker.code,
+    action: "انصراف",
+    durationMs: durationMs
+  });
+  saveState(state);
+  return durationMs;
+}
+
+function handleLogin() {
+  const uEl = document.getElementById("loginUser");
+  const pEl = document.getElementById("loginPass");
+  const uInput = (uEl ? uEl.value : "").trim();
+  const pInput = pEl ? pEl.value : "";
+  const uLower = uInput.toLowerCase();
+  const uUpper = uInput.toUpperCase();
+
+  const found = state.users.find(u =>
+    (u.username.toLowerCase() === uLower || u.code.toUpperCase() === uUpper) &&
+    u.pass === pInput
+  );
+
+  if (!found) {
+    showMsg("loginMsg", "بيانات الدخول غير صحيحة. تأكد من اسم المستخدم أو الكود وكلمة المرور.", true);
+    return;
+  }
+
+  currentUser = found;
+  try { sessionStorage.setItem(SESSION_KEY, found.id); } catch (_) {}
+  const msgEl = document.getElementById("loginMsg");
+  if (msgEl) msgEl.classList.add("hidden");
+  clearLoginInputs();
+
+  if (found.role === "staff") {
+    autoRecordWorkerLogin(found);
+  }
+
+  enterApp();
+}
+
+function logout() {
+  stopCamera();
+  stopPosScanner();
+  stopWorkerScanner();
+  if (currentUser && currentUser.role === "staff") {
+    closeOpenWorkerShift(currentUser);
+  }
+  currentUser = null;
+  cart = [];
+  lastAddedBarcode = null;
+  try { sessionStorage.removeItem(SESSION_KEY); } catch (_) {}
+  clearLoginInputs();
+  document.getElementById("appScreen").classList.add("hidden");
+  document.getElementById("loginScreen").classList.remove("hidden");
+}
+
+function workerSelfCheckout() {
+  if (!currentUser || currentUser.role !== "staff") return;
+  const dur = closeOpenWorkerShift(currentUser);
+  renderWorkerShiftBanner();
+  alert("تم تسجيل انصرافك بنجاح (" + currentUser.name + "). مدة الوردية: " + formatDurationMs(dur));
+}
+
+function renderWorkerShiftBanner() {
+  const banner = document.getElementById("workerShiftBanner");
+  if (!banner) return;
+  if (!currentUser || currentUser.role !== "staff") {
+    banner.classList.add("hidden");
+    return;
+  }
+  banner.classList.remove("hidden");
+  const openShift = state.attendance.find(a => a.workerId === currentUser.id && a.action === "حضور" && !a.closed);
+  const stText = document.getElementById("shiftStatusText");
+  const subText = document.getElementById("shiftTimeSub");
+  if (openShift) {
+    stText.textContent = "⏱️ ورديتك مفتوحة الآن (" + currentUser.name + " - باركود: " + currentUser.code + ")";
+    subText.textContent = "تم تسجيل الحضور تلقائياً عند الدخول: " + openShift.date + " — سيتم حساب ساعات العمل تلقائياً عند الانصراف أو الخروج.";
+  } else {
+    stText.textContent = "✅ تم تسجيل انصرافك لليوم (" + currentUser.name + ")";
+    subText.textContent = "يمكنك تسجيل الدخول مجدداً لبدء وردية جديدة.";
+  }
+}
+
+function enterApp() {
+  document.getElementById("loginScreen").classList.add("hidden");
+  document.getElementById("appScreen").classList.remove("hidden");
+
+  const isAdmin = currentUser.role === "admin";
+  const roleLabel = isAdmin ? "المالك" : "عامل";
+  document.getElementById("currentUserBadge").textContent =
+    currentUser.name + " (" + currentUser.code + ") - " + roleLabel;
+
+  document.querySelectorAll(".admin-only").forEach(el => {
+    if (isAdmin) {
+      el.classList.remove("hidden");
+    } else {
+      el.classList.add("hidden");
+    }
+  });
+
+  const thrInput = document.getElementById("lowStockThreshold");
+  if (thrInput) thrInput.value = state.lowStockThreshold;
+
+  const payMonth = document.getElementById("payMonthInput");
+  if (payMonth && !payMonth.value) payMonth.value = getMonthKey();
+
+  renderWorkerShiftBanner();
+  switchTab("pos");
+  renderAll();
+}
+
+function switchTab(tabName) {
+  const isAdmin = currentUser && currentUser.role === "admin";
+  if ((tabName === "staff" || tabName === "camera") && !isAdmin) {
+    tabName = "pos";
+  }
+  if (tabName !== "camera") stopCamera();
+  if (tabName !== "pos") stopPosScanner();
+  if (tabName !== "staff") stopWorkerScanner();
+
+  document.querySelectorAll(".tab-panel").forEach(p => p.classList.add("hidden"));
+  document.querySelectorAll(".mod-btn").forEach(b => b.classList.remove("active"));
+
+  const panel = document.getElementById("tab-" + tabName);
+  const btn = document.querySelector('.mod-btn[data-tab="' + tabName + '"]');
+  if (panel) panel.classList.remove("hidden");
+  if (btn) btn.classList.add("active");
+}
+
+function getVisibleInvoices() {
+  if (!currentUser) return [];
+  if (currentUser.role === "admin") return state.invoices;
+  return state.invoices.filter(inv => inv.userId === currentUser.id);
+}
+
+function getVisibleServices() {
+  if (!currentUser) return [];
+  if (currentUser.role === "admin") return state.services;
+  return state.services.filter(s => s.userId === currentUser.id);
+}
+
+function renderAll() {
+  renderWorkerShiftBanner();
+  renderLowStockAlert();
+  renderVisualCategories();
+  renderProductsList();
+  renderCart();
+  renderInvoices();
+  renderServices();
+  renderInventoryAndReps();
+  renderStaffAndAttendance();
+  renderClosingStats();
+}
+
+function setCategoryFilter(catName) {
+  selectedCategory = catName;
+  renderVisualCategories();
+  renderProductsList();
+}
+
+function renderVisualCategories() {
+  const grid = document.getElementById("visualCategoryGrid");
+  if (!grid) return;
+  grid.innerHTML = VISUAL_CATEGORIES.map(cat => {
+    const active = selectedCategory === cat.name ? "selected" : "";
+    return (
+      '<button type="button" class="cat-visual-tile ' + active + '" style="background:' + cat.bg + ';" onclick="setCategoryFilter('' + cat.name + '')">' +
+      '<span class="cat-svg-box">' + cat.svg + '</span>' +
+      '<span>' + cat.name + '</span>' +
+      '</button>'
+    );
+  }).join("");
+}
+
+function updateLowStockThreshold() {
+  const val = parseInt(document.getElementById("lowStockThreshold").value, 10);
+  state.lowStockThreshold = val > 0 ? val : 5;
+  saveState(state);
+  renderLowStockAlert();
+  renderInventoryAndReps();
+}
+
+function renderLowStockAlert() {
+  const banner = document.getElementById("lowStockBanner");
+  if (!banner) return;
+  const threshold = state.lowStockThreshold || 5;
+  const lowItems = state.products.filter(p => Number(p.stock) <= threshold);
+  if (!lowItems.length) {
+    banner.classList.add("hidden");
+    banner.innerHTML = "";
+    return;
+  }
+  const names = lowItems.map(p => p.name + " (متبقي: " + p.stock + ")").join(" • ");
+  banner.innerHTML = "⚠️ <strong>تنبيه نقص المخزون (الحد ≤ " + threshold + "):</strong> " + names;
+  banner.classList.remove("hidden");
+}
+
+function repeatLastCartItem() {
+  const targetCode = lastAddedBarcode || (cart.length ? cart[cart.length - 1].barcode : null);
+  if (!targetCode) {
+    showMsg("posMsg", "لا يوجد صنف سابق لتكراره.", true);
+    return;
+  }
+  quickAdd(targetCode);
+}
+
+function addSelectedNoBarcode() {
+  const codeEl = document.getElementById("noBarcodeSelect");
+  const code = codeEl ? codeEl.value : "";
+  if (!code) {
+    showMsg("posMsg", "لا توجد أصناف بدون باركود متاحة.", true);
+    return;
+  }
+  const qtyEl = document.getElementById("posQty");
+  const qty = (qtyEl ? parseInt(qtyEl.value, 10) : 1) || 1;
+  quickAddQty(code, qty);
+}
+
+function handleBarcodeEnter(e) {
+  if (e.key !== "Enter") return;
+  e.preventDefault();
+  const q = (document.getElementById("posSearch").value || "").trim().toLowerCase();
+  if (!q) return;
+  const exact = state.products.find(p => p.barcode.toLowerCase() === q);
+  if (exact) {
+    quickAdd(exact.barcode);
+    document.getElementById("posSearch").value = "";
+    renderProductsList();
+  }
+}
+
+async function togglePosScanner() {
+  if (!currentUser) return;
+  if (scanStream) {
+    stopPosScanner();
+    return;
+  }
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    showMsg("posMsg", "الكاميرا غير مدعومة في هذا المتصفح.", true);
+    return;
+  }
+  try {
+    scanStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" }, audio: false });
+    const vid = document.getElementById("posScanVideo");
+    vid.srcObject = scanStream;
+    vid.classList.remove("hidden");
+
+    if ("BarcodeDetector" in window) {
+      const detector = new BarcodeDetector();
+      scanTimer = setInterval(async () => {
+        if (!vid.videoWidth) return;
+        try {
+          const codes = await detector.detect(vid);
+          if (codes && codes.length) {
+            const rawVal = (codes[0].rawValue || "").trim();
+            const match = state.products.find(p => p.barcode.toLowerCase() === rawVal.toLowerCase());
+            if (match) {
+              quickAdd(match.barcode);
+              stopPosScanner();
+            }
+          }
+        } catch (_) {}
+      }, 450);
+    }
+  } catch (_) {
+    showMsg("posMsg", "تعذر فتح كاميرا الباركود.", true);
+  }
+}
+
+function stopPosScanner() {
+  if (scanTimer) {
+    clearInterval(scanTimer);
+    scanTimer = null;
+  }
+  if (scanStream) {
+    scanStream.getTracks().forEach(t => t.stop());
+    scanStream = null;
+  }
+  const vid = document.getElementById("posScanVideo");
+  if (vid) {
+    vid.srcObject = null;
+    vid.classList.add("hidden");
+  }
+}
+
+function renderProductsList() {
+  const searchEl = document.getElementById("posSearch");
+  const q = (searchEl ? searchEl.value : "").trim().toLowerCase();
+  const noBarSel = document.getElementById("noBarcodeSelect");
+  const tbody = document.getElementById("posProductsTable");
+  const noBarBox = document.getElementById("noBarcodeQuickList");
+  if (!tbody) return;
+
+  const isAdmin = currentUser && currentUser.role === "admin";
+  const noBarItems = state.products.filter(p => p.noBarcode || p.barcode.toUpperCase().startsWith("NB-"));
+
+  if (noBarSel) {
+    noBarSel.innerHTML = noBarItems.length
+      ? noBarItems.map(p => '<option value="' + p.barcode + '">' + p.name + ' (' + p.price + ' ج.م - متاح: ' + p.stock + ')</option>').join("")
+      : '<option value="">لا توجد أصناف بدون باركود</option>';
+  }
+
+  if (noBarBox) {
+    noBarBox.innerHTML = noBarItems.length
+      ? noBarItems.map(p => '<button type="button" class="chip-btn" onclick="quickAdd('' + p.barcode + '')">' + p.name + ' (' + p.price + ' ج.م)</button>').join("")
+      : '<span style="font-size:12px; color:var(--muted);">لا توجد أصناف بدون باركود مضافة بعد.</span>';
+  }
+
+  const filtered = state.products.filter(p => {
+    const catMatch = selectedCategory === "الكل" || p.category === selectedCategory;
+    const textMatch = !q || p.name.toLowerCase().includes(q) || p.barcode.toLowerCase().includes(q);
+    return catMatch && textMatch;
+  });
+
+  if (!filtered.length) {
+    tbody.innerHTML = '<tr><td colspan="' + (isAdmin ? 7 : 6) + '" style="text-align:center; color:var(--muted);">لا توجد أصناف في هذا القسم حالياً — يمكنك إضافتها من تبويب المخزون.</td></tr>';
+    return;
+  }
+
+  tbody.innerHTML = filtered.map(p => (
+    '<tr>' +
+    '<td>' + p.barcode + '</td>' +
+    '<td><strong>' + p.name + '</strong></td>' +
+    '<td>' + p.category + '</td>' +
+    '<td>' + fmtMoney(p.price) + '</td>' +
+    '<td class="admin-only ' + (isAdmin ? "" : "hidden") + '">' + fmtMoney(p.cost || 0) + '</td>' +
+    '<td>' + p.stock + '</td>' +
+    '<td><div class="row-actions">' +
+    '<button type="button" class="btn-light" style="padding:5px 9px;" onclick="quickAdd('' + p.barcode + '')">+1</button>' +
+    '<button type="button" class="btn-light" style="padding:5px 9px;" onclick="quickAddQty('' + p.barcode + '', 5)">+5</button>' +
+    '<button type="button" class="btn-light" style="padding:5px 9px;" onclick="quickAddQty('' + p.barcode + '', 10)">+10</button>' +
+    '</div></td>' +
+    '</tr>'
+  )).join("");
+}
+
+function quickAdd(barcode) {
+  quickAddQty(barcode, 1);
+}
+
+function quickAddQty(barcode, qty) {
+  if (!barcode || isNaN(qty) || qty < 1) {
+    showMsg("posMsg", "اختر صنفاً وكمية صحيحة.", true);
+    return;
+  }
+  const prod = state.products.find(p => p.barcode === barcode);
+  if (!prod) return;
+
+  const existing = cart.find(i => i.barcode === barcode);
+  const newQty = (existing ? existing.qty : 0) + qty;
+  if (newQty > prod.stock) {
+    showMsg("posMsg", 'الرصيد المتاح للصنف "' + prod.name + '" هو ' + prod.stock + ' فقط.', true);
+    return;
+  }
+
+  if (existing) {
+    existing.qty = newQty;
+  } else {
+    cart.push({ barcode: prod.barcode, name: prod.name, price: prod.price, cost: prod.cost || 0, qty: qty });
+  }
+  lastAddedBarcode = barcode;
+  document.getElementById("posMsg").classList.add("hidden");
+  renderCart();
+}
+
+function changeCartItemQty(idx, delta) {
+  const item = cart[idx];
+  if (!item) return;
+  const prod = state.products.find(p => p.barcode === item.barcode);
+  const nextQty = item.qty + delta;
+  if (nextQty <= 0) {
+    cart.splice(idx, 1);
+  } else {
+    if (prod && nextQty > prod.stock) {
+      showMsg("posMsg", 'الرصيد المتاح للصنف "' + item.name + '" هو ' + prod.stock + ' فقط.', true);
+      return;
+    }
+    item.qty = nextQty;
+  }
+  renderCart();
+}
+
+function clearCart() {
+  cart = [];
+  calcClear();
+  renderCart();
+}
+
+function getCartTotalAmount() {
+  return cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+}
+
+function renderCart() {
+  const box = document.getElementById("cartList");
+  const subEl = document.getElementById("cartSubtotal");
+  const totalEl = document.getElementById("cartTotal");
+  const profitEl = document.getElementById("ownerCartProfit");
+  if (!box || !totalEl) return;
+
+  if (!cart.length) {
+    box.innerHTML = '<div style="color:var(--muted); font-size:13px; padding:12px 4px;">السلة فارغة — اضغط على قسم أو صنف لإضافته.</div>';
+    if (subEl) subEl.textContent = fmtMoney(0);
+    totalEl.textContent = fmtMoney(0);
+    if (profitEl) profitEl.textContent = "";
+    updateChangeCalc();
+    return;
+  }
+
+  let total = 0;
+  let costSum = 0;
+  box.innerHTML = cart.map((item, idx) => {
+    const line = item.price * item.qty;
+    total += line;
+    costSum += (item.cost || 0) * item.qty;
+    return (
+      '<div class="r-row">' +
+      '<div><strong>' + item.name + '</strong><div style="font-size:11px; color:var(--muted);">الكمية: ' + item.qty + ' × ' + item.price.toFixed(2) + '</div></div>' +
+      '<div class="row-actions"><button type="button" class="btn-light" style="padding:3px 7px; font-size:11px;" onclick="changeCartItemQty(' + idx + ', 1)">+</button><button type="button" class="btn-light" style="padding:3px 7px; font-size:11px;" onclick="changeCartItemQty(' + idx + ', -1)">-</button></div>' +
+      '<div style="font-size:12px; color:var(--muted);">' + item.price.toFixed(2) + '</div>' +
+      '<strong>' + line.toFixed(2) + '</strong>' +
+      '</div>'
+    );
+  }).join("");
+
+  if (subEl) subEl.textContent = fmtMoney(total);
+  totalEl.textContent = fmtMoney(total);
+  if (profitEl && currentUser && currentUser.role === "admin") {
+    profitEl.textContent = "ربح السلة التقديري: " + fmtMoney(total - costSum);
+  }
+  updateChangeCalc();
+}
+
+function setPaidExact() {
+  const input = document.getElementById("paidAmount");
+  input.value = getCartTotalAmount().toFixed(2);
+  updateChangeCalc();
+}
+
+function calcAppend(ch) {
+  const input = document.getElementById("paidAmount");
+  input.value = (input.value || "") + ch;
+  updateChangeCalc();
+}
+
+function calcBackspace() {
+  const input = document.getElementById("paidAmount");
+  input.value = (input.value || "").slice(0, -1);
+  updateChangeCalc();
+}
+
+function calcClear() {
+  const input = document.getElementById("paidAmount");
+  if (input) input.value = "";
+  updateChangeCalc();
+}
+
+function updateChangeCalc() {
+  const out = document.getElementById("changeOutput");
+  const paidEl = document.getElementById("paidAmount");
+  const paid = paidEl ? (parseFloat(paidEl.value) || 0) : 0;
+  const total = getCartTotalAmount();
+  if (!out) return;
+  const diff = paid - total;
+  if (paid === 0) {
+    out.textContent = fmtMoney(0);
+    out.style.color = "var(--muted)";
+  } else if (diff >= 0) {
+    out.textContent = fmtMoney(diff);
+    out.style.color = "var(--success)";
+  } else {
+    out.textContent = "ناقص " + fmtMoney(Math.abs(diff));
+    out.style.color = "var(--danger)";
+  }
+}
+
+function checkoutCart() {
+  if (!cart.length) {
+    showMsg("posMsg", "أضف أصنافاً أولاً قبل إتمام الفاتورة.", true);
+    return;
+  }
+
+  for (const item of cart) {
+    const prod = state.products.find(p => p.barcode === item.barcode);
+    if (!prod || prod.stock < item.qty) {
+      showMsg("posMsg", 'نفاد أو نقص رصيد الصنف "' + item.name + '".', true);
+      return;
+    }
+  }
+
+  let total = 0;
+  let profit = 0;
+  for (const item of cart) {
+    const prod = state.products.find(p => p.barcode === item.barcode);
+    prod.stock -= item.qty;
+    const lineTotal = item.price * item.qty;
+    total += lineTotal;
+    profit += (item.price - (prod.cost || 0)) * item.qty;
+  }
+
+  const payment = document.getElementById("posPayment").value;
+  const inv = {
+    id: "INV-" + Date.now().toString().slice(-6),
+    date: nowStr(),
+    userId: currentUser.id,
+    userName: currentUser.name,
+    userCode: currentUser.code,
+    payment: payment,
+    items: cart.map(x => Object.assign({}, x)),
+    total: total,
+    profit: profit,
+    status: "مكتملة"
+  };
+
+  state.invoices.unshift(inv);
+  saveState(state);
+  cart = [];
+  calcClear();
+  renderAll();
+  printInvoice(inv.id);
+  showMsg("posMsg", "تم حفظ الفاتورة رقم " + inv.id + " بإجمالي " + fmtMoney(total) + ".");
+}
+
+function printInvoice(invId) {
+  const inv = state.invoices.find(i => i.id === invId);
+  if (!inv) return;
+  const w = window.open("", "_blank", "width=380,height=600");
+  if (!w) return;
+  const rows = inv.items.map(it =>
+    "<tr><td>" + it.name + "</td><td>" + it.qty + "</td><td>" + (it.price * it.qty).toFixed(2) + "</td></tr>"
+  ).join("");
+  const endTag = "</" + "script>";
+  w.document.write(
+    '<html dir="rtl"><head><title>' + inv.id + '</title>' +
+    '<style>body{font-family:Tahoma,Arial;padding:12px;font-size:13px;}table{width:100%;border-collapse:collapse;}td,th{border-bottom:1px dashed #999;padding:5px;text-align:right;}</style>' +
+    '</head><body>' +
+    '<h3 style="text-align:center;margin:0;">مكتبة وخردوات الدعاء</h3>' +
+    '<p style="text-align:center;margin:4px 0 10px;">فاتورة: ' + inv.id + ' | ' + inv.date + '</p>' +
+    '<p>البائع: ' + inv.userName + ' | الدفع: ' + inv.payment + '</p>' +
+    '<table><thead><tr><th>الصنف</th><th>الكمية</th><th>الإجمالي</th></tr></thead><tbody>' + rows + '</tbody></table>' +
+    '<h3>الإجمالي: ' + fmtMoney(inv.total) + '</h3>' +
+    '<script>window.print();' + endTag +
+    '</body></html>'
+  );
+  w.document.close();
+}
+
+function renderInvoices() {
+  const tbody = document.getElementById("invoicesTable");
+  const note = document.getElementById("invoicePrivacyNote");
+  const title = document.getElementById("invoicesTitle");
+  if (!tbody || !note || !title) return;
+
+  const isAdmin = currentUser.role === "admin";
+
+  if (isAdmin) {
+    title.textContent = "🧾 جميع فواتير المحل";
+    note.textContent = "وضع المالك: تظهر فواتير جميع العمال";
+    note.className = "badge b-ok";
+  } else {
+    title.textContent = "🧾 فواتيري الخاصة (" + currentUser.name + ")";
+    note.textContent = "تظهر فواتيرك فقط ولا تظهر فواتير العمال الآخرين";
+    note.className = "badge b-warn";
+  }
+
+  const list = getVisibleInvoices();
+  if (!list.length) {
+    tbody.innerHTML = '<tr><td colspan="' + (isAdmin ? 8 : 7) + '" style="text-align:center; color:var(--muted);">لا توجد فواتير مسجلة.</td></tr>';
+    return;
+  }
+
+  tbody.innerHTML = list.map(inv => {
+    const isReturned = inv.status === "مرتجع";
+    const invProfit = isReturned ? 0 : (inv.profit || 0);
+    return (
+      '<tr>' +
+      '<td><strong>' + inv.id + '</strong></td>' +
+      '<td>' + inv.date + '</td>' +
+      '<td>' + inv.userName + ' (' + inv.userCode + ')</td>' +
+      '<td>' + inv.payment + '</td>' +
+      '<td>' + fmtMoney(inv.total) + '</td>' +
+      '<td class="admin-only ' + (isAdmin ? "" : "hidden") + '">' + fmtMoney(invProfit) + '</td>' +
+      '<td><span class="badge ' + (isReturned ? "b-bad" : "b-ok") + '">' + inv.status + '</span></td>' +
+      '<td><div class="row-actions">' +
+      '<button type="button" class="btn-light" style="padding:5px 8px; font-size:12px;" onclick="printInvoice('' + inv.id + '')">🖨️ طباعة</button>' +
+      (isReturned ? "" : '<button type="button" class="btn-warning" style="padding:5px 8px; font-size:12px;" onclick="returnInvoice('' + inv.id + '')">مرتجع</button>') +
+      '</div></td>' +
+      '</tr>'
+    );
+  }).join("");
+}
+
+function returnInvoice(invId) {
+  const inv = state.invoices.find(i => i.id === invId);
+  if (!inv || inv.status === "مرتجع") return;
+
+  for (const item of inv.items) {
+    const prod = state.products.find(p => p.barcode === item.barcode);
+    if (prod) prod.stock += item.qty;
+  }
+  inv.status = "مرتجع";
+  saveState(state);
+  renderAll();
+  showMsg("invMsg", "تم تسجيل مرتجع الفاتورة " + inv.id + " وإعادة الأصناف للمخزون.");
+}
+
+function addServiceTx() {
+  const type = document.getElementById("srvType").value;
+  const details = document.getElementById("srvDetails").value.trim();
+  const amount = parseFloat(document.getElementById("srvAmount").value) || 0;
+  const fee = parseFloat(document.getElementById("srvFee").value) || 0;
+
+  if (!details && amount <= 0 && fee <= 0) {
+    showMsg("srvMsg", "أدخل بيان العملية أو المبلغ.", true);
+    return;
+  }
+
+  state.services.unshift({
+    id: "SRV-" + Date.now().toString().slice(-6),
+    date: nowStr(),
+    userId: currentUser.id,
+    userName: currentUser.name,
+    type: type,
+    details: details || "-",
+    amount: amount,
+    fee: fee
+  });
+
+  saveState(state);
+  document.getElementById("srvDetails").value = "";
+  document.getElementById("srvAmount").value = "";
+  document.getElementById("srvFee").value = "0";
+  renderAll();
+  showMsg("srvMsg", "تم تسجيل عملية الخدمة بنجاح.");
+}
+
+function renderServices() {
+  const tbody = document.getElementById("servicesTable");
+  if (!tbody) return;
+  const list = getVisibleServices();
+
+  const topupSum = list.filter(s => s.type.includes("شحن") || s.type.includes("دفع")).reduce((a, s) => a + (Number(s.amount) || 0), 0);
+  const vfOutSum = list.filter(s => s.type.includes("تحويل")).reduce((a, s) => a + (Number(s.amount) || 0), 0);
+  const vfInSum = list.filter(s => s.type.includes("استلام")).reduce((a, s) => a + (Number(s.amount) || 0), 0);
+  const feeSum = list.reduce((a, s) => a + (Number(s.fee) || 0), 0);
+
+  if (document.getElementById("srvStatTopup")) document.getElementById("srvStatTopup").textContent = fmtMoney(topupSum);
+  if (document.getElementById("srvStatVfOut")) document.getElementById("srvStatVfOut").textContent = fmtMoney(vfOutSum);
+  if (document.getElementById("srvStatVfIn")) document.getElementById("srvStatVfIn").textContent = fmtMoney(vfInSum);
+  if (document.getElementById("srvStatFees")) document.getElementById("srvStatFees").textContent = fmtMoney(feeSum);
+
+  if (!list.length) {
+    tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; color:var(--muted);">لا توجد عمليات مسجلة.</td></tr>';
+    return;
+  }
+  tbody.innerHTML = list.map(s => (
+    '<tr>' +
+    '<td>' + s.date + '</td>' +
+    '<td><strong>' + s.type + '</strong></td>' +
+    '<td>' + s.details + '</td>' +
+    '<td>' + fmtMoney(s.amount) + '</td>' +
+    '<td>' + fmtMoney(s.fee) + '</td>' +
+    '<td>' + s.userName + '</td>' +
+    '</tr>'
+  )).join("");
+}
+
+function toggleNoBarcodeField() {
+  const checked = document.getElementById("invNoBarcode").checked;
+  const bInput = document.getElementById("invBarcode");
+  if (checked) {
+    bInput.value = "";
+    bInput.disabled = true;
+    bInput.placeholder = "يتم توليد كود تلقائي (NB-...)";
+  } else {
+    bInput.disabled = false;
+    bInput.placeholder = "مثال: 1005 أو اتركه فارغاً";
+  }
+}
+
+function saveInventoryItem() {
+  const noBarChecked = document.getElementById("invNoBarcode").checked;
+  let barcode = document.getElementById("invBarcode").value.trim();
+  const name = document.getElementById("invName").value.trim();
+  const category = document.getElementById("invCat").value;
+  const price = parseFloat(document.getElementById("invPrice").value) || 0;
+  const cost = (currentUser && currentUser.role === "admin") ? (parseFloat(document.getElementById("invCost").value) || 0) : 0;
+  const stock = parseInt(document.getElementById("invStock").value, 10) || 0;
+
+  if (!name) {
+    showMsg("invMsg", "أدخل اسم الصنف.", true);
+    return;
+  }
+
+  if (noBarChecked || !barcode) {
+    barcode = "NB-" + Date.now().toString().slice(-5);
+  }
+
+  const existing = state.products.find(p => p.barcode === barcode);
+  if (existing) {
+    existing.name = name;
+    existing.category = category;
+    existing.price = price;
+    if (currentUser && currentUser.role === "admin" && cost > 0) existing.cost = cost;
+    existing.stock = stock;
+    existing.noBarcode = noBarChecked || barcode.toUpperCase().startsWith("NB-");
+    showMsg("invMsg", 'تم تحديث الصنف "' + name + '".');
+  } else {
+    state.products.push({
+      barcode: barcode,
+      name: name,
+      category: category,
+      price: price,
+      cost: cost,
+      stock: stock,
+      noBarcode: noBarChecked || barcode.toUpperCase().startsWith("NB-")
+    });
+    showMsg("invMsg", 'تمت إضافة الصنف "' + name + '" بكود (' + barcode + ').');
+  }
+
+  saveState(state);
+  document.getElementById("invBarcode").value = "";
+  document.getElementById("invName").value = "";
+  document.getElementById("invNoBarcode").checked = false;
+  toggleNoBarcodeField();
+  renderAll();
+}
+
+function addRepLog() {
+  const repName = document.getElementById("repName").value.trim();
+  const type = document.getElementById("repType").value;
+  const amount = parseFloat(document.getElementById("repAmount").value) || 0;
+  const notes = document.getElementById("repNotes").value.trim();
+
+  if (!repName) return;
+
+  state.reps.unshift({
+    date: nowStr(),
+    repName: repName,
+    type: type,
+    amount: amount,
+    notes: notes || "-"
+  });
+  saveState(state);
+  document.getElementById("repName").value = "";
+  document.getElementById("repAmount").value = "0";
+  document.getElementById("repNotes").value = "";
+  renderInventoryAndReps();
+}
+
+function renderInventoryAndReps() {
+  const invBody = document.getElementById("inventoryTable");
+  const repBody = document.getElementById("repsTable");
+  const isAdmin = currentUser && currentUser.role === "admin";
+  const threshold = state.lowStockThreshold || 5;
+
+  if (invBody) {
+    invBody.innerHTML = state.products.map(p => {
+      const low = p.stock <= threshold;
+      return (
+        '<tr>' +
+        '<td>' + p.barcode + '</td>' +
+        '<td><strong>' + p.name + '</strong></td>' +
+        '<td>' + p.category + '</td>' +
+        '<td>' + fmtMoney(p.price) + '</td>' +
+        '<td class="admin-only ' + (isAdmin ? "" : "hidden") + '">' + fmtMoney(p.cost || 0) + '</td>' +
+        '<td>' + p.stock + '</td>' +
+        '<td><span class="badge ' + (low ? "b-bad" : "b-ok") + '">' + (low ? "منخفض" : "متوفر") + '</span></td>' +
+        '</tr>'
+      );
+    }).join("");
+  }
+  if (repBody) {
+    repBody.innerHTML = state.reps.length ? state.reps.map(r => (
+      '<tr>' +
+      '<td>' + r.date + '</td>' +
+      '<td>' + r.repName + '</td>' +
+      '<td>' + r.type + '</td>' +
+      '<td>' + fmtMoney(r.amount) + '</td>' +
+      '<td>' + r.notes + '</td>' +
+      '</tr>'
+    )).join("") : '<tr><td colspan="5" style="text-align:center; color:var(--muted);">لا توجد حركات مناديب.</td></tr>';
+  }
+}
+
+function handleWorkerBarcodeEnter(e) {
+  if (e.key !== "Enter") return;
+  e.preventDefault();
+  const scanEl = document.getElementById("workerBarcodeScan");
+  const code = (scanEl ? scanEl.value : "").trim().toUpperCase();
+  if (!code) return;
+  const worker = state.users.find(u => u.role === "staff" && u.code.toUpperCase() === code);
+  if (!worker) {
+    showMsg("attMsg", "كود باركود غير مطابق لأي عامل (" + code + ").", true);
+    return;
+  }
+  document.getElementById("attStaffSelect").value = worker.id;
+  scanEl.value = "";
+  const hasOpen = state.attendance.some(a => a.workerId === worker.id && a.action === "حضور" && !a.closed);
+  recordAttendance(hasOpen ? "انصراف" : "حضور");
+}
+
+async function toggleWorkerScanner() {
+  if (!currentUser || currentUser.role !== "admin") return;
+  if (workerScanStream) {
+    stopWorkerScanner();
+    return;
+  }
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    showMsg("attMsg", "الكاميرا غير مدعومة في هذا المتصفح.", true);
+    return;
+  }
+  try {
+    workerScanStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" }, audio: false });
+    const vid = document.getElementById("workerScanVideo");
+    vid.srcObject = workerScanStream;
+    vid.classList.remove("hidden");
+
+    if ("BarcodeDetector" in window) {
+      const detector = new BarcodeDetector();
+      workerScanTimer = setInterval(async () => {
+        if (!vid.videoWidth) return;
+        try {
+          const codes = await detector.detect(vid);
+          if (codes && codes.length) {
+            const rawVal = (codes[0].rawValue || "").trim().toUpperCase();
+            const worker = state.users.find(u => u.role === "staff" && u.code.toUpperCase() === rawVal);
+            if (worker) {
+              document.getElementById("attStaffSelect").value = worker.id;
+              const hasOpen = state.attendance.some(a => a.workerId === worker.id && a.action === "حضور" && !a.closed);
+              recordAttendance(hasOpen ? "انصراف" : "حضور");
+              stopWorkerScanner();
+            }
+          }
+        } catch (_) {}
+      }, 450);
+    }
+  } catch (_) {
+    showMsg("attMsg", "تعذر تشغيل كاميرا مسح كارت العامل.", true);
+  }
+}
+
+function stopWorkerScanner() {
+  if (workerScanTimer) {
+    clearInterval(workerScanTimer);
+    workerScanTimer = null;
+  }
+  if (workerScanStream) {
+    workerScanStream.getTracks().forEach(t => t.stop());
+    workerScanStream = null;
+  }
+  const vid = document.getElementById("workerScanVideo");
+  if (vid) {
+    vid.srcObject = null;
+    vid.classList.add("hidden");
+  }
+}
+
+function printWorkerBadge(workerId) {
+  const w = state.users.find(u => u.id === workerId);
+  if (!w) return;
+  const win = window.open("", "_blank", "width=340,height=420");
+  if (!win) return;
+  const endTag = "</" + "script>";
+  win.document.write(
+    '<html dir="rtl"><head><title>كارت العامل - ' + w.name + '</title>' +
+    '<style>body{font-family:Tahoma,Arial;padding:20px;text-align:center;}.card{border:2px solid #1e3a8a;border-radius:14px;padding:18px;max-width:260px;margin:auto;}.bars{height:48px;margin:14px auto;width:190px;background:repeating-linear-gradient(90deg,#000 0px,#000 3px,#fff 3px,#fff 6px,#000 6px,#000 10px,#fff 10px,#fff 13px);}</style></head><body>' +
+    '<div class="card">' +
+    '<h3 style="margin:0;color:#1e3a8a;">مكتبة وخردوات الدعاء</h3>' +
+    '<p style="font-size:12px;color:#555;margin:4px 0 12px;">بطاقة حضور وانصراف موظف</p>' +
+    '<h2 style="margin:6px 0;">' + w.name + '</h2>' +
+    '<div class="bars"></div>' +
+    '<div style="font-size:18px;font-weight:bold;letter-spacing:3px;">' + w.code + '</div>' +
+    '<p style="font-size:11px;color:#666;margin-top:10px;">اسم المستخدم: ' + w.username + '</p>' +
+    '</div>' +
+    '<script>window.print();' + endTag +
+    '</body></html>'
+  );
+  win.document.close();
+}
+
+function saveWorkerHourlyRate() {
+  if (!currentUser || currentUser.role !== "admin") return;
+  const workerId = document.getElementById("payWorkerSelect").value;
+  const rate = parseFloat(document.getElementById("payHourlyRate").value) || 0;
+  const w = state.users.find(u => u.id === workerId);
+  if (!w) return;
+  w.hourlyRate = rate;
+  saveState(state);
+  renderStaffAndAttendance();
+  showMsg("attMsg", "تم حفظ سعر الساعة للعامل " + w.name + " (" + fmtMoney(rate) + " / ساعة).");
+}
+
+function getWorkerMonthlyPayrollData(workerId, monthKey) {
+  const w = state.users.find(u => u.id === workerId);
+  const logs = state.attendance.filter(a => {
+    const mk = a.monthKey || (a.timestamp ? getMonthKey(a.timestamp) : getMonthKey());
+    return a.workerId === workerId && mk === monthKey;
+  });
+
+  const completedShifts = logs.filter(a => a.action === "انصراف" && (a.durationMs || 0) > 0);
+  const openShift = logs.find(a => a.action === "حضور" && !a.closed);
+  let totalMs = completedShifts.reduce((acc, a) => acc + (Number(a.durationMs) || 0), 0);
+  if (openShift && openShift.timestamp) {
+    totalMs += Math.max(0, Date.now() - openShift.timestamp);
+  }
+  const totalHours = totalMs / 3600000;
+  const rateEl = document.getElementById("payHourlyRate");
+  const bonusEl = document.getElementById("payBonusInput");
+  const rate = rateEl && rateEl.value !== "" ? Number(rateEl.value) : (w ? (w.hourlyRate || 0) : 0);
+  const bonus = bonusEl && bonusEl.value !== "" ? Number(bonusEl.value) : 0;
+  const basePay = totalHours * rate;
+  const netPay = Math.max(0, basePay + bonus);
+
+  return {
+    worker: w,
+    monthKey: monthKey,
+    logs: logs,
+    completedShifts: completedShifts,
+    totalMs: totalMs,
+    totalHours: totalHours,
+    rate: rate,
+    bonus: bonus,
+    basePay: basePay,
+    netPay: netPay
+  };
+}
+
+function renderPayrollSummary() {
+  const box = document.getElementById("payrollSummaryBox");
+  const wSel = document.getElementById("payWorkerSelect");
+  const mInp = document.getElementById("payMonthInput");
+  if (!box || !wSel || !mInp) return;
+
+  const workerId = wSel.value;
+  const monthKey = mInp.value || getMonthKey();
+  const data = getWorkerMonthlyPayrollData(workerId, monthKey);
+  if (!data.worker) return;
+
+  box.innerHTML =
+    "<div><strong>العامل:</strong> " + data.worker.name + " (" + data.worker.code + ") | <strong>الشهر:</strong> " + data.monthKey + "</div>" +
+    '<div style="margin-top:4px;"><strong>إجمالي ساعات العمل:</strong> ' + formatDurationMs(data.totalMs) + " (" + data.totalHours.toFixed(2) + " ساعة)</div>" +
+    '<div style="margin-top:4px;"><strong>المستحق الأساسي:</strong> ' + fmtMoney(data.basePay) + " | <strong>إضافي/خصم:</strong> " + fmtMoney(data.bonus) + "</div>" +
+    '<div style="margin-top:6px; font-size:16px; color:var(--success); font-weight:800;">صافي القبض المستحق: ' + fmtMoney(data.netPay) + "</div>";
+}
+
+function printSalaryReceipt() {
+  if (!currentUser || currentUser.role !== "admin") return;
+  const workerId = document.getElementById("payWorkerSelect").value;
+  const monthKey = document.getElementById("payMonthInput").value || getMonthKey();
+  const data = getWorkerMonthlyPayrollData(workerId, monthKey);
+  if (!data.worker) return;
+
+  const shiftRows = data.completedShifts.length
+    ? data.completedShifts.map((s, i) => (
+        "<tr><td>" + (i + 1) + "</td><td>" + s.date + "</td><td>" + formatDurationMs(s.durationMs) + " (" + (s.durationMs / 3600000).toFixed(2) + " س)</td></tr>"
+      )).join("")
+    : '<tr><td colspan="3" style="text-align:center;">لا توجد ورديات منتهية مسجلة في هذا الشهر</td></tr>';
+
+  const w = window.open("", "_blank", "width=460,height=680");
+  if (!w) return;
+  const endTag = "</" + "script>";
+  w.document.write(
+    '<html dir="rtl"><head><title>وصل قبض - ' + data.worker.name + '</title>' +
+    '<style>body{font-family:Tahoma,Arial;padding:18px;font-size:13px;color:#111;}.header{text-align:center;border-bottom:2px solid #1e3a8a;padding-bottom:10px;margin-bottom:12px;}table{width:100%;border-collapse:collapse;margin:10px 0;}th,td{border:1px solid #cbd5e1;padding:6px 8px;text-align:right;font-size:12px;}th{background:#f1f5f9;}.total-box{background:#f0fdf4;border:1.5px solid #16a34a;padding:10px;border-radius:8px;margin-top:12px;font-size:15px;font-weight:bold;}.sign{display:flex;justify-content:space-between;margin-top:28px;font-size:12px;}</style></head><body>' +
+    '<div class="header"><h2 style="margin:0;color:#1e3a8a;">مكتبة وخردوات الدعاء</h2><p style="margin:4px 0 0;">إيصال صرف راتب وساعات عمل شهرية</p></div>' +
+    "<p><strong>اسم العامل:</strong> " + data.worker.name + " &nbsp;|&nbsp; <strong>الباركود:</strong> " + data.worker.code + "</p>" +
+    "<p><strong>عن شهر:</strong> " + data.monthKey + " &nbsp;|&nbsp; <strong>تاريخ الطباعة:</strong> " + nowStr() + "</p>" +
+    "<table><thead><tr><th>#</th><th>تاريخ الانصراف</th><th>مدة العمل المحسوبة</th></tr></thead><tbody>" + shiftRows + "</tbody></table>" +
+    "<p><strong>إجمالي ساعات العمل:</strong> " + formatDurationMs(data.totalMs) + " (" + data.totalHours.toFixed(2) + " ساعة)</p>" +
+    "<p><strong>سعر الساعة:</strong> " + fmtMoney(data.rate) + " &nbsp;|&nbsp; <strong>المستحق الأساسي:</strong> " + fmtMoney(data.basePay) + "</p>" +
+    "<p><strong>إضافي / خصومات:</strong> " + fmtMoney(data.bonus) + "</p>" +
+    '<div class="total-box">صافي القبض المستحق: ' + fmtMoney(data.netPay) + "</div>" +
+    '<div class="sign"><div>توقيع المستلم (العامل): ....................</div><div>اعتماد المالك: ....................</div></div>' +
+    "<script>window.print();" + endTag +
+    "</body></html>"
+  );
+  w.document.close();
+}
+
+function renderStaffAndAttendance() {
+  const sel = document.getElementById("attStaffSelect");
+  const paySel = document.getElementById("payWorkerSelect");
+  const accBody = document.getElementById("staffAccountsTable");
+  const attBody = document.getElementById("attendanceTable");
+  if (!sel || !accBody || !attBody) return;
+
+  const workers = state.users.filter(u => u.role === "staff");
+  const prevPayWorker = paySel ? paySel.value : "";
+
+  sel.innerHTML = workers.map(w => '<option value="' + w.id + '">' + w.name + " (" + w.code + ")</option>").join("");
+  if (paySel) {
+    paySel.innerHTML = workers.map(w => '<option value="' + w.id + '">' + w.name + " (" + w.code + ")</option>").join("");
+    if (prevPayWorker && workers.some(w => w.id === prevPayWorker)) {
+      paySel.value = prevPayWorker;
+    }
+    const selectedW = workers.find(w => w.id === paySel.value) || workers[0];
+    if (selectedW && document.getElementById("payHourlyRate")) {
+      document.getElementById("payHourlyRate").value = selectedW.hourlyRate != null ? selectedW.hourlyRate : 25;
+    }
+  }
+
+  accBody.innerHTML = workers.map(u => (
+    "<tr>" +
+    "<td><strong>" + u.name + "</strong></td>" +
+    "<td>" + u.username + "</td>" +
+    '<td><span class="badge b-ok">' + u.code + "</span></td>" +
+    '<td><span class="barcode-visual" title="' + u.code + '"></span></td>' +
+    "<td>" + fmtMoney(u.hourlyRate || 25) + "</td>" +
+    '<td><button type="button" class="btn-light" style="padding:5px 9px; font-size:12px;" onclick="printWorkerBadge('' + u.id + '')">🖨️ طباعة كارت</button></td>' +
+    "</tr>"
+  )).join("");
+
+  attBody.innerHTML = state.attendance.length ? state.attendance.map(a => {
+    const durText = a.action === "انصراف" && (a.durationMs || 0) > 0
+      ? formatDurationMs(a.durationMs)
+      : (a.action === "حضور" && !a.closed ? "جاري الحساب..." : "-");
+    return (
+      "<tr>" +
+      "<td>" + a.date + "</td>" +
+      "<td><strong>" + a.workerName + "</strong></td>" +
+      "<td>" + a.workerCode + "</td>" +
+      '<td><span class="badge ' + (a.action === "حضور" ? "b-ok" : "b-warn") + '">' + a.action + "</span></td>" +
+      "<td>" + (a.timestamp ? new Date(a.timestamp).toLocaleTimeString("ar-EG") : "-") + "</td>" +
+      "<td><strong>" + durText + "</strong></td>" +
+      "</tr>"
+    );
+  }).join("") : '<tr><td colspan="6" style="text-align:center; color:var(--muted);">لا توجد سجلات حضور.</td></tr>';
+
+  renderPayrollSummary();
+}
+
+function recordAttendance(action) {
+  const workerId = document.getElementById("attStaffSelect").value;
+  const w = state.users.find(u => u.id === workerId);
+  if (!w) return;
+
+  if (action === "حضور") {
+    const alreadyOpen = state.attendance.find(a => a.workerId === w.id && a.action === "حضور" && !a.closed);
+    if (alreadyOpen) {
+      showMsg("attMsg", "العامل " + w.name + " مسجل حضور بالفعل وورديته مفتوحة.", true);
+      return;
+    }
+    const nowTs = Date.now();
+    state.attendance.unshift({
+      id: "ATT-" + nowTs,
+      date: nowStr(),
+      timestamp: nowTs,
+      monthKey: getMonthKey(nowTs),
+      workerId: w.id,
+      workerName: w.name,
+      workerCode: w.code,
+      action: "حضور",
+      closed: false,
+      durationMs: 0
+    });
+    saveState(state);
+    renderStaffAndAttendance();
+    showMsg("attMsg", 'تم تسجيل حضور "' + w.name + '" (' + w.code + ') وبدأ عدّاد ساعات العمل.');
+  } else {
+    const dur = closeOpenWorkerShift(w);
+    renderStaffAndAttendance();
+    showMsg("attMsg", 'تم تسجيل انصراف "' + w.name + '". مدة الوردية: ' + formatDurationMs(dur) + ".");
+  }
+}
+
+async function startCamera() {
+  if (!currentUser || currentUser.role !== "admin") return;
+  stopCamera();
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    alert("الكاميرا غير مدعومة في هذا المتصفح أو تتطلب HTTPS");
+    return;
+  }
+  const facing = document.getElementById("camFacing").value || "environment";
+  try {
+    camStream = await navigator.mediaDevices.getUserMedia({
+      video: { facingMode: { ideal: facing } },
+      audio: true
+    });
+    document.getElementById("camVideo").srcObject = camStream;
+  } catch (e) {
+    alert("تعذر تشغيل الكاميرا. تأكد من السماح بالصلاحية من إعدادات المتصفح.");
+  }
+}
+
+function startRecording() {
+  if (!currentUser || currentUser.role !== "admin" || !camStream) {
+    alert("شغّل الكاميرا أولاً.");
+    return;
+  }
+  recChunks = [];
+  mediaRecorder = new MediaRecorder(camStream);
+  mediaRecorder.ondataavailable = e => {
+    if (e.data && e.data.size > 0) recChunks.push(e.data);
+  };
+  mediaRecorder.onstop = () => {
+    const blob = new Blob(recChunks, { type: "video/webm" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "doaa-cam-" + Date.now() + ".webm";
+    link.textContent = "تحميل مقطع الفيديو المسجل";
+    link.style.display = "block";
+    link.style.marginTop = "6px";
+    document.getElementById("camClips").prepend(link);
+  };
+  mediaRecorder.start();
+}
+
+function stopRecording() {
+  if (mediaRecorder && mediaRecorder.state !== "inactive") {
+    mediaRecorder.stop();
+  }
+}
+
+function stopCamera() {
+  stopRecording();
+  if (camStream) {
+    camStream.getTracks().forEach(t => t.stop());
+    camStream = null;
+  }
+  const vid = document.getElementById("camVideo");
+  if (vid) vid.srcObject = null;
+}
+
+function computeTotals() {
+  const visInv = getVisibleInvoices();
+  const visSrv = getVisibleServices();
+
+  const sales = visInv
+    .filter(i => i.status !== "مرتجع")
+    .reduce((acc, i) => acc + (Number(i.total) || 0), 0);
+
+  const profit = visInv
+    .filter(i => i.status !== "مرتجع")
+    .reduce((acc, i) => acc + (Number(i.profit) || 0), 0);
+
+  const returnsTotal = visInv
+    .filter(i => i.status === "مرتجع")
+    .reduce((acc, i) => acc + (Number(i.total) || 0), 0);
+
+  const servicesTotal = visSrv
+    .reduce((acc, s) => acc + (Number(s.amount) || 0) + (Number(s.fee) || 0), 0);
+
+  const net = sales + servicesTotal;
+  return { sales: sales, profit: profit, returnsTotal: returnsTotal, servicesTotal: servicesTotal, net: net };
+}
+
+function renderClosingStats() {
+  const t = computeTotals();
+  const isAdmin = currentUser && currentUser.role === "admin";
+  document.getElementById("statSales").textContent = fmtMoney(t.sales);
+  document.getElementById("statServices").textContent = fmtMoney(t.servicesTotal);
+  document.getElementById("statReturns").textContent = fmtMoney(t.returnsTotal);
+  document.getElementById("statNet").textContent = fmtMoney(t.net);
+
+  const pVal = document.getElementById("ownerProfitVal");
+  if (pVal && isAdmin) {
+    pVal.textContent = fmtMoney(t.profit);
+  }
+
+  const cBody = document.getElementById("closingsTable");
+  if (!cBody) return;
+  cBody.innerHTML = state.closings.length ? state.closings.map(c => (
+    "<tr>" +
+    "<td>" + c.date + "</td>" +
+    "<td>" + c.byName + "</td>" +
+    "<td>" + fmtMoney(c.sales) + "</td>" +
+    "<td>" + fmtMoney(c.servicesTotal) + "</td>" +
+    "<td>" + fmtMoney(c.returnsTotal) + "</td>" +
+    "<td>" + fmtMoney(c.net) + "</td>" +
+    '<td class="admin-only ' + (isAdmin ? "" : "hidden") + '">' + fmtMoney(c.profit || 0) + "</td>" +
+    "<td>" + c.note + "</td>" +
+    "</tr>"
+  )).join("") : '<tr><td colspan="' + (isAdmin ? 8 : 7) + '" style="text-align:center; color:var(--muted);">لم يتم تقفيل أي يوم بعد.</td></tr>';
+}
+
+function closeDay() {
+  const t = computeTotals();
+  const note = document.getElementById("closeNote").value.trim() || "-";
+  state.closings.unshift({
+    date: nowStr(),
+    byName: currentUser.name,
+    sales: t.sales,
+    servicesTotal: t.servicesTotal,
+    returnsTotal: t.returnsTotal,
+    net: t.net,
+    profit: t.profit,
+    note: note
+  });
+  saveState(state);
+  document.getElementById("closeNote").value = "";
+  renderClosingStats();
+  showMsg("closeMsg", "تم حفظ تقفيل اليوم بنجاح.");
+}
+
+function exportBackup() {
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "doaa_backup_" + new Date().toISOString().slice(0, 10) + ".json";
+  a.click();
+  URL.revokeObjectURL(url);
+  showMsg("backupMsg", "تم تصدير ملف النسخة الاحتياطية بنجاح.");
+}
+
+function importBackup(event) {
+  const file = event.target.files && event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const data = JSON.parse(reader.result);
+      if (!data || typeof data !== "object") throw new Error("ملف غير صالح");
+      state = {
+        users: Array.isArray(data.users) && data.users.length ? data.users : DEFAULT_USERS,
+        products: Array.isArray(data.products) ? data.products : DEFAULT_PRODUCTS,
+        invoices: Array.isArray(data.invoices) ? data.invoices : [],
+        services: Array.isArray(data.services) ? data.services : [],
+        reps: Array.isArray(data.reps) ? data.reps : [],
+        attendance: Array.isArray(data.attendance) ? data.attendance : [],
+        closings: Array.isArray(data.closings) ? data.closings : [],
+        lowStockThreshold: Number(data.lowStockThreshold) > 0 ? Number(data.lowStockThreshold) : 5
+      };
+      saveState(state);
+      renderAll();
+      showMsg("backupMsg", "تم استرجاع النسخة الاحتياطية بنجاح.");
+    } catch (err) {
+      showMsg("backupMsg", "تعذر استرجاع الملف: تأكد أنه ملف JSON صحيح.", true);
+    }
+    event.target.value = "";
+  };
+  reader.readAsText(file, "utf-8");
+}
+
+const loginBtnEl = document.getElementById("loginSubmitBtn");
+if (loginBtnEl) {
+  loginBtnEl.addEventListener("click", handleLogin);
+}
+const loginPassEl = document.getElementById("loginPass");
+if (loginPassEl) {
+  loginPassEl.addEventListener("keydown", function(e) {
+    if (e.key === "Enter") handleLogin();
+  });
+}
+
+(function initSession() {
+  try {
+    const savedUserId = sessionStorage.getItem(SESSION_KEY);
+    if (savedUserId) {
+      const found = state.users.find(u => u.id === savedUserId);
+      if (found) {
+        currentUser = found;
+        enterApp();
+      }
+    }
+  } catch (_) {}
+})();
+</script>
+</body>
+</html>
