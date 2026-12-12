@@ -21,7 +21,7 @@
     --success-soft: #f0fdf4;
     --text: #0f172a;
     --muted: #64748b;
-    --border: #e2e8f0;
+    --border: #dbe3ee;
     --radius: 16px;
     --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
   }
@@ -31,48 +31,48 @@
     font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
     background: var(--bg);
     color: var(--text);
-    line-height: 1.5;
+    line-height: 1.45;
   }
   .hidden { display: none !important; }
   button {
     cursor: pointer;
     border: none;
     border-radius: 10px;
-    padding: 10px 15px;
-    font-size: 14px;
+    padding: 9px 14px;
+    font-size: 13px;
     font-weight: 700;
     font-family: inherit;
-    transition: all 0.18s ease;
+    transition: all 0.16s ease;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 6px;
   }
-  button:hover { transform: translateY(-1px); opacity: 0.95; }
+  button:hover { transform: translateY(-1px); opacity: 0.96; }
   button:active { transform: translateY(0); }
-  .btn-primary { background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: #fff; box-shadow: 0 3px 10px rgba(29, 78, 216, 0.25); }
-  .btn-accent { background: linear-gradient(135deg, var(--accent), #0f766e); color: #fff; box-shadow: 0 3px 10px rgba(13, 148, 136, 0.25); }
+  .btn-primary { background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: #fff; box-shadow: 0 3px 10px rgba(29, 78, 216, 0.22); }
+  .btn-accent { background: linear-gradient(135deg, #16a34a, #15803d); color: #fff; box-shadow: 0 3px 10px rgba(22, 163, 74, 0.22); }
+  .btn-teal { background: linear-gradient(135deg, var(--accent), #0f766e); color: #fff; }
   .btn-danger { background: var(--danger); color: #fff; }
   .btn-warning { background: var(--warning); color: #fff; }
-  .btn-light { background: var(--primary-soft); color: var(--primary-dark); border: 1px solid #dbeafe; }
+  .btn-light { background: #f8fafc; color: #1e293b; border: 1px solid var(--border); }
 
   input, select, textarea {
     width: 100%;
-    padding: 10px 12px;
+    padding: 9px 12px;
     border: 1.5px solid var(--border);
     border-radius: 10px;
     font-size: 14px;
     font-family: inherit;
     background: #fff;
     color: var(--text);
-    transition: border-color 0.15s;
   }
   input:focus, select:focus {
     outline: none;
     border-color: var(--primary);
     box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.1);
   }
-  label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 5px; color: #334155; }
+  label { display: block; font-size: 12.5px; font-weight: 700; margin-bottom: 5px; color: #334155; }
 
   /* Login */
   .login-wrap {
@@ -87,13 +87,13 @@
     background: var(--card);
     width: 100%;
     max-width: 430px;
-    padding: 32px 26px;
+    padding: 30px 24px;
     border-radius: 22px;
     box-shadow: 0 20px 50px rgba(0,0,0,0.28);
   }
   .login-logo {
-    width: 58px;
-    height: 58px;
+    width: 56px;
+    height: 56px;
     margin: 0 auto 12px;
     border-radius: 16px;
     background: linear-gradient(135deg, var(--primary), var(--accent));
@@ -101,18 +101,17 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 28px;
-    box-shadow: 0 8px 20px rgba(29, 78, 216, 0.3);
+    font-size: 26px;
   }
-  .login-card h1 { margin: 0 0 6px; font-size: 22px; color: var(--primary-dark); text-align: center; }
-  .login-card p.sub { margin: 0 0 20px; text-align: center; color: var(--muted); font-size: 13px; }
-  .field { margin-bottom: 14px; }
+  .login-card h1 { margin: 0 0 6px; font-size: 21px; color: var(--primary-dark); text-align: center; }
+  .login-card p.sub { margin: 0 0 18px; text-align: center; color: var(--muted); font-size: 13px; }
+  .field { margin-bottom: 12px; }
 
-  /* Header */
+  /* Top Bar */
   header {
-    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #1d4ed8 100%);
-    color: #fff;
-    padding: 14px 20px;
+    background: #ffffff;
+    border-bottom: 1px solid var(--border);
+    padding: 10px 18px;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -121,76 +120,189 @@
     position: sticky;
     top: 0;
     z-index: 30;
-    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.15);
   }
-  .brand { font-weight: 800; font-size: 18px; display: flex; align-items: center; gap: 8px; }
+  .brand-group { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .brand-title { font-weight: 800; font-size: 16px; color: var(--primary-dark); }
+  .sub-badge { background: #eff6ff; color: var(--primary-dark); padding: 4px 10px; border-radius: 8px; font-size: 12px; font-weight: 700; }
   .user-pill {
-    background: rgba(255,255,255,0.16);
-    border: 1px solid rgba(255,255,255,0.2);
+    background: #f1f5f9;
+    border: 1px solid var(--border);
+    color: #0f172a;
     padding: 6px 12px;
     border-radius: 999px;
-    font-size: 13px;
-    font-weight: 600;
+    font-size: 12.5px;
+    font-weight: 700;
   }
 
-  /* Grid Icon Launcher */
-  .launcher-wrap {
-    max-width: 1260px;
-    margin: 16px auto 0;
+  /* Module Switcher */
+  .modules-bar {
+    max-width: 1340px;
+    margin: 12px auto 0;
     padding: 0 14px;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
   }
-  .icon-grid {
+  .mod-btn {
+    background: #fff;
+    color: #334155;
+    border: 1.5px solid var(--border);
+    padding: 8px 13px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 800;
+  }
+  .mod-btn.active {
+    background: var(--primary-dark);
+    color: #fff;
+    border-color: var(--primary-dark);
+  }
+
+  main { max-width: 1340px; margin: 12px auto; padding: 0 14px 48px; }
+
+  /* POS Layout matching reference screen */
+  .pos-shell {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(128px, 1fr));
-    gap: 10px;
+    grid-template-columns: 390px 1fr;
+    gap: 14px;
+    align-items: start;
   }
-  .icon-tile {
-    background: var(--card);
-    border: 2px solid var(--border);
+  @media (max-width: 980px) {
+    .pos-shell { grid-template-columns: 1fr; }
+  }
+
+  .receipt-panel {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px;
+    box-shadow: var(--shadow);
+  }
+  .receipt-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1.5px solid var(--border);
+    padding-bottom: 8px;
+    margin-bottom: 10px;
+  }
+  .receipt-items {
+    max-height: 250px;
+    overflow-y: auto;
+    border-bottom: 1.5px solid var(--border);
+    padding-bottom: 8px;
+    margin-bottom: 10px;
+  }
+  .r-row {
+    display: grid;
+    grid-template-columns: 1fr auto auto auto;
+    gap: 8px;
+    align-items: center;
+    padding: 7px 4px;
+    border-bottom: 1px dashed #e2e8f0;
+    font-size: 13px;
+  }
+  .r-summary-line {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    margin: 4px 0;
+    color: #334155;
+  }
+  .r-due-line {
+    display: flex;
+    justify-content: space-between;
+    font-size: 18px;
+    font-weight: 800;
+    color: #0f172a;
+    margin: 8px 0 10px;
+    padding-top: 6px;
+    border-top: 1px solid var(--border);
+  }
+  .pos-bottom-grid {
+    display: grid;
+    grid-template-columns: 130px 1fr;
+    gap: 10px;
+    align-items: stretch;
+  }
+  .numpad {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+  }
+  .num-btn {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    color: #0f172a;
+    padding: 10px 6px;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 800;
+  }
+  .pos-actions-col {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  /* Catalog / Visual Categories Panel */
+  .catalog-panel {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px;
+    box-shadow: var(--shadow);
+  }
+  .catalog-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+  .cat-tiles-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(150px, 1fr));
+    gap: 12px;
+  }
+  @media (max-width: 680px) {
+    .cat-tiles-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  .cat-visual-tile {
+    border: 2px solid transparent;
     border-radius: 16px;
-    padding: 13px 10px;
+    padding: 16px 12px;
+    min-height: 122px;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
+    gap: 8px;
     text-align: center;
-    gap: 7px;
-    color: var(--text);
-    box-shadow: var(--shadow);
-    cursor: pointer;
-    transition: all 0.18s ease;
+    font-size: 15px;
+    font-weight: 800;
+    color: #0f172a;
+    box-shadow: 0 3px 10px rgba(15, 23, 42, 0.05);
   }
-  .icon-tile:hover {
-    border-color: #93c5fd;
+  .cat-visual-tile:hover {
+    border-color: var(--primary);
     transform: translateY(-2px);
   }
-  .icon-tile.active {
-    background: linear-gradient(135deg, #eff6ff, #dbeafe);
-    border-color: var(--primary);
-    color: var(--primary-dark);
-    box-shadow: 0 6px 18px rgba(29, 78, 216, 0.16);
+  .cat-visual-tile.selected {
+    border-color: var(--primary-dark);
+    box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.16);
   }
-  .tile-ico {
-    width: 42px;
-    height: 42px;
-    border-radius: 12px;
+  .cat-svg-box {
+    width: 54px;
+    height: 54px;
+    border-radius: 14px;
+    background: rgba(255,255,255,0.85);
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 21px;
-    background: #f1f5f9;
-  }
-  .icon-tile.active .tile-ico {
-    background: var(--primary);
-    color: #fff;
-  }
-  .tile-lbl {
-    font-size: 13px;
-    font-weight: 800;
-    line-height: 1.25;
   }
 
-  main { max-width: 1260px; margin: 16px auto; padding: 0 14px 48px; }
   .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 16px; }
   .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; margin-bottom: 16px; }
   .card {
@@ -202,7 +314,7 @@
     box-shadow: var(--shadow);
   }
   .card h2, .card h3 {
-    margin: 0 0 14px;
+    margin: 0 0 12px;
     font-size: 16px;
     color: var(--primary-dark);
     display: flex;
@@ -213,17 +325,16 @@
     background: var(--card);
     border: 1px solid var(--border);
     border-radius: var(--radius);
-    padding: 15px;
+    padding: 14px;
     box-shadow: var(--shadow);
     border-top: 4px solid var(--primary);
   }
-  .stat-val { font-size: 22px; font-weight: 800; color: var(--primary-dark); margin-top: 4px; }
+  .stat-val { font-size: 21px; font-weight: 800; color: var(--primary-dark); margin-top: 4px; }
   .stat-lbl { font-size: 12px; font-weight: 700; color: var(--muted); }
 
   table { width: 100%; border-collapse: collapse; font-size: 13px; }
-  th, td { border-bottom: 1px solid var(--border); padding: 10px 8px; text-align: right; }
+  th, td { border-bottom: 1px solid var(--border); padding: 9px 8px; text-align: right; }
   th { background: #f8fafc; font-weight: 800; color: #334155; }
-  tr:hover td { background: #f8fafc; }
   .table-wrap { overflow-x: auto; }
   .badge {
     display: inline-block;
@@ -236,7 +347,7 @@
   .b-warn { background: #fef3c7; color: #92400e; }
   .b-bad { background: #fee2e2; color: #991b1b; }
   .msg-box {
-    padding: 10px 13px;
+    padding: 9px 12px;
     border-radius: 10px;
     font-size: 13px;
     font-weight: 600;
@@ -245,42 +356,33 @@
   .msg-err { background: var(--danger-soft); color: #991b1b; border: 1px solid #fecaca; }
   .msg-ok { background: var(--success-soft); color: #166534; border: 1px solid #bbf7d0; }
   .row-actions { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
-  .cart-item {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 10px 0;
-    border-bottom: 1px dashed var(--border);
-    gap: 8px;
-  }
   .quick-chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
   .chip-btn {
     background: #f1f5f9;
     color: #0f172a;
     border: 1px solid #cbd5e1;
-    padding: 6px 11px;
+    padding: 5px 10px;
     font-size: 12px;
     border-radius: 999px;
   }
   .no-barcode-box {
     background: var(--accent-soft);
     border: 1.5px solid #99f6e4;
-    border-radius: 14px;
-    padding: 12px;
-    margin-bottom: 14px;
+    border-radius: 12px;
+    padding: 10px;
+    margin: 10px 0 12px;
   }
   .shift-banner {
     background: linear-gradient(135deg, #eff6ff, #f0fdfa);
     border: 1.5px solid #bfdbfe;
     border-radius: 14px;
-    padding: 12px 15px;
-    margin-bottom: 16px;
+    padding: 10px 14px;
+    margin-bottom: 12px;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: 10px;
-    box-shadow: var(--shadow);
   }
   .barcode-visual {
     display: inline-block;
@@ -295,26 +397,12 @@
     background: var(--danger-soft);
     border: 1.5px solid #fca5a5;
     color: #991b1b;
-    padding: 12px 15px;
+    padding: 10px 14px;
     border-radius: 14px;
-    margin-bottom: 16px;
+    margin-bottom: 12px;
     font-size: 13px;
-    box-shadow: var(--shadow);
   }
-  .calc-box {
-    background: #f8fafc;
-    border: 1.5px solid var(--border);
-    border-radius: 14px;
-    padding: 14px;
-    margin-top: 14px;
-  }
-  .calc-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 6px;
-    margin-top: 10px;
-  }
-  video { width: 100%; max-height: 290px; background: #000; border-radius: 12px; margin-top: 8px; }
+  video { width: 100%; max-height: 270px; background: #000; border-radius: 12px; margin-top: 8px; }
 </style>
 </head>
 <body>
@@ -346,46 +434,27 @@
 <!-- التطبيق الرئيسي -->
 <div id="appScreen" class="hidden">
   <header>
-    <div class="brand">🏪 مكتبة وخردوات الدعاء</div>
+    <div class="brand-group">
+      <span class="brand-title">🏪 مكتبة وخردوات الدعاء</span>
+      <span class="sub-badge">كاشير البيع والخدمات</span>
+      <button type="button" class="btn-light" onclick="clearCart()">فاتورة جديدة</button>
+    </div>
     <div class="row-actions">
       <span id="currentUserBadge" class="user-pill"></span>
-      <a id="waLinkBtn" href="https://wa.me/20122083142" target="_blank" rel="noopener" style="background:#16a34a;color:#fff;padding:7px 12px;border-radius:10px;text-decoration:none;font-size:13px;font-weight:700;">واتساب المالك</a>
+      <a id="waLinkBtn" href="https://wa.me/20122083142" target="_blank" rel="noopener" style="background:#16a34a;color:#fff;padding:7px 12px;border-radius:10px;text-decoration:none;font-size:12.5px;font-weight:700;">واتساب المالك</a>
       <button class="btn-light" onclick="logout()">خروج</button>
     </div>
   </header>
 
-  <!-- شبكة الأيقونات المتجاورة جنب بعضها -->
-  <div class="launcher-wrap">
-    <div id="mainNav" class="icon-grid">
-      <button type="button" class="icon-tile active" data-tab="pos" onclick="switchTab('pos')">
-        <span class="tile-ico">🛒</span>
-        <span class="tile-lbl">نقطة البيع (POS)</span>
-      </button>
-      <button type="button" class="icon-tile" data-tab="services" onclick="switchTab('services')">
-        <span class="tile-ico">📱</span>
-        <span class="tile-lbl">الدفع الإلكتروني وفودافون كاش</span>
-      </button>
-      <button type="button" class="icon-tile" data-tab="invoices" onclick="switchTab('invoices')">
-        <span class="tile-ico">🧾</span>
-        <span class="tile-lbl">الفواتير والمرتجع</span>
-      </button>
-      <button type="button" class="icon-tile" data-tab="inventory" onclick="switchTab('inventory')">
-        <span class="tile-ico">📦</span>
-        <span class="tile-lbl">المخزون والمناديب</span>
-      </button>
-      <button type="button" class="icon-tile admin-only" data-tab="staff" onclick="switchTab('staff')">
-        <span class="tile-ico">👥</span>
-        <span class="tile-lbl">العمال والحضور والقبض</span>
-      </button>
-      <button type="button" class="icon-tile admin-only" data-tab="camera" onclick="switchTab('camera')">
-        <span class="tile-ico">📹</span>
-        <span class="tile-lbl">الكاميرا والتسجيل</span>
-      </button>
-      <button type="button" class="icon-tile" data-tab="closing" onclick="switchTab('closing')">
-        <span class="tile-ico">📊</span>
-        <span class="tile-lbl">تقفيل اليوم والنسخ</span>
-      </button>
-    </div>
+  <!-- أزرار الأقسام الرئيسية -->
+  <div id="mainNav" class="modules-bar">
+    <button type="button" class="mod-btn active" data-tab="pos" onclick="switchTab('pos')">🛒 الكاشير والأقسام</button>
+    <button type="button" class="mod-btn" data-tab="services" onclick="switchTab('services')">📱 الدفع الإلكتروني وفودافون كاش</button>
+    <button type="button" class="mod-btn" data-tab="invoices" onclick="switchTab('invoices')">🧾 الفواتير والمرتجع</button>
+    <button type="button" class="mod-btn" data-tab="inventory" onclick="switchTab('inventory')">📦 المخزون والمناديب</button>
+    <button type="button" class="mod-btn admin-only" data-tab="staff" onclick="switchTab('staff')">👥 العمال والحضور والقبض</button>
+    <button type="button" class="mod-btn admin-only" data-tab="camera" onclick="switchTab('camera')">📹 الكاميرا والتسجيل</button>
+    <button type="button" class="mod-btn" data-tab="closing" onclick="switchTab('closing')">📊 تقفيل اليوم والنسخ</button>
   </div>
 
   <main>
@@ -403,135 +472,127 @@
     <!-- تنبيه نقص المخزون -->
     <div id="lowStockBanner" class="alert-banner hidden"></div>
 
-    <!-- تبويب نقطة البيع -->
+    <!-- تبويب الكاشير والأقسام المصورة -->
     <section id="tab-pos" class="tab-panel">
-      <div class="grid-2">
-        <div class="card">
-          <h3>🛒 إضافة صنف للبيع (باركود / بدون باركود)</h3>
-          <div class="field">
-            <label for="posSearch">مسح / بحث بالباركود أو الاسم (Enter للإضافة السريعة)</label>
-            <div class="row-actions">
-              <input id="posSearch" type="text" placeholder="امسح الباركود أو اكتب اسم الصنف..." oninput="renderProductsList()" onkeydown="handleBarcodeEnter(event)">
-              <button type="button" class="btn-light" onclick="togglePosScanner()">📷 مسح باركود</button>
+      <div class="pos-shell">
+        <!-- العمود الأيمن/الأيسر للفاتورة الحالية ولوحة الأرقام -->
+        <div class="receipt-panel">
+          <div class="receipt-top">
+            <div>
+              <strong style="font-size:15px;">الفاتورة الحالية</strong>
+              <div id="liveInvoiceCode" style="font-size:12px; color:var(--muted);">رقم: #جديدة</div>
             </div>
-            <video id="posScanVideo" class="hidden" autoplay playsinline muted></video>
+            <div class="row-actions">
+              <button type="button" class="btn-light" style="padding:6px 9px;" title="تفريغ الفاتورة" onclick="clearCart()">🗑️</button>
+            </div>
           </div>
+
+          <div id="cartList" class="receipt-items"></div>
+
+          <div class="r-summary-line">
+            <span>طريقة الدفع:</span>
+            <span>
+              <select id="posPayment" style="width:auto; padding:4px 8px; font-size:12px;">
+                <option value="كاش">كاش</option>
+                <option value="فودافون كاش">فودافون كاش</option>
+                <option value="دفع إلكتروني">دفع إلكتروني</option>
+                <option value="آجل / قرض">آجل / قرض</option>
+              </select>
+            </span>
+          </div>
+          <div class="r-summary-line">
+            <span>الإجمالي:</span>
+            <strong id="cartSubtotal">0.00 ج.م</strong>
+          </div>
+          <div class="r-summary-line">
+            <span>المدفوع:</span>
+            <input id="paidAmount" type="number" step="0.5" min="0" placeholder="0.00" oninput="updateChangeCalc()" style="width:120px; padding:4px 8px; font-size:13px; font-weight:700;">
+          </div>
+          <div class="r-summary-line">
+            <span>الباقي للعميل:</span>
+            <strong id="changeOutput" style="color:var(--success);">0.00 ج.م</strong>
+          </div>
+          <div class="r-due-line">
+            <span>المطلوب:</span>
+            <span id="cartTotal">0.00 ج.م</span>
+          </div>
+          <div id="ownerCartProfit" class="admin-only hidden" style="margin-bottom:8px; font-size:12.5px; color:var(--success); font-weight:700;"></div>
+
+          <div class="pos-bottom-grid">
+            <div class="numpad">
+              <button type="button" class="num-btn" onclick="calcAppend('1')">1</button>
+              <button type="button" class="num-btn" onclick="calcAppend('2')">2</button>
+              <button type="button" class="num-btn" onclick="calcAppend('3')">3</button>
+              <button type="button" class="num-btn" onclick="calcAppend('4')">4</button>
+              <button type="button" class="num-btn" onclick="calcAppend('5')">5</button>
+              <button type="button" class="num-btn" onclick="calcAppend('6')">6</button>
+              <button type="button" class="num-btn" onclick="calcAppend('7')">7</button>
+              <button type="button" class="num-btn" onclick="calcAppend('8')">8</button>
+              <button type="button" class="num-btn" onclick="calcAppend('9')">9</button>
+              <button type="button" class="num-btn" onclick="calcAppend('.')">.</button>
+              <button type="button" class="num-btn" onclick="calcAppend('0')">0</button>
+              <button type="button" class="num-btn" onclick="calcBackspace()">←</button>
+            </div>
+
+            <div class="pos-actions-col">
+              <button type="button" class="btn-accent" style="padding:12px;" onclick="checkoutCart()">🖨️ دفع / طباعة الفاتورة</button>
+              <button type="button" class="btn-danger" onclick="clearCart()">✕ إلغاء</button>
+              <button type="button" class="btn-light" onclick="setPaidExact()">✓ المبلغ بالضبط</button>
+              <button type="button" class="btn-teal" onclick="repeatLastCartItem()">🔁 تكرار آخر صنف</button>
+            </div>
+          </div>
+
+          <div id="posMsg" class="msg-box hidden"></div>
+        </div>
+
+        <!-- الجانب الرئيسي: بحث الباركود، الأقسام المصورة، والأصناف بدون باركود -->
+        <div class="catalog-panel">
+          <div class="catalog-toolbar">
+            <div class="row-actions" style="flex:1; min-width:240px;">
+              <input id="posSearch" type="text" placeholder="امسح الباركود أو ابحث عن صنف..." oninput="renderProductsList()" onkeydown="handleBarcodeEnter(event)">
+              <button type="button" class="btn-light" onclick="togglePosScanner()">📷 باركود</button>
+            </div>
+            <div class="row-actions">
+              <button type="button" id="filterAllBtn" class="btn-primary" onclick="setCategoryFilter('الكل')">الكل</button>
+              <button type="button" class="btn-light" onclick="setCategoryFilter('مكتبة')">مكتبة</button>
+              <button type="button" class="btn-light" onclick="setCategoryFilter('خردوات')">خردوات</button>
+              <button type="button" class="btn-light" onclick="setCategoryFilter('بقالة وفرط')">بقالة وفرط</button>
+            </div>
+          </div>
+
+          <video id="posScanVideo" class="hidden" autoplay playsinline muted></video>
+
+          <!-- شبكة الأقسام والأصناف بأيقونات ورسوم ملونة (بدون خضروات وفواكه) -->
+          <div id="visualCategoryGrid" class="cat-tiles-grid"></div>
 
           <!-- خانة مخصصة للأصناف التي ليس لها باركود -->
           <div class="no-barcode-box">
             <label for="noBarcodeSelect" style="color:#0f766e;">🏷️ خانة البيع للأصناف التي ليس لها باركود</label>
             <div class="row-actions" style="margin-top:6px;">
               <select id="noBarcodeSelect" style="flex:1;"></select>
-              <button type="button" class="btn-accent" onclick="addSelectedNoBarcode()">+ بيع بدون باركود</button>
+              <input id="posQty" type="number" min="1" value="1" style="width:76px; text-align:center; font-weight:700;" title="الكمية">
+              <button type="button" class="btn-teal" onclick="addSelectedNoBarcode()">+ بيع بدون باركود</button>
             </div>
             <div id="noBarcodeQuickList" class="quick-chips"></div>
           </div>
 
-          <div class="field">
-            <label for="posProductSelect">اختر الصنف من القائمة الكاملة</label>
-            <select id="posProductSelect"></select>
+          <!-- قائمة الأصناف حسب القسم أو البحث -->
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>الباركود / الكود</th>
+                  <th>الصنف</th>
+                  <th>القسم</th>
+                  <th>سعر البيع</th>
+                  <th class="admin-only hidden">سعر الشراء</th>
+                  <th>الرصيد</th>
+                  <th>إضافة سريعة</th>
+                </tr>
+              </thead>
+              <tbody id="posProductsTable"></tbody>
+            </table>
           </div>
-
-          <div class="grid-2" style="gap:10px;">
-            <div class="field">
-              <label for="posQty">الكمية</label>
-              <div class="row-actions">
-                <button type="button" class="btn-light" onclick="stepPosQty(-1)">-</button>
-                <input id="posQty" type="number" min="1" value="1" style="text-align:center; font-weight:700;">
-                <button type="button" class="btn-light" onclick="stepPosQty(1)">+</button>
-              </div>
-            </div>
-            <div class="field">
-              <label for="posPayment">طريقة الدفع</label>
-              <select id="posPayment">
-                <option value="كاش">كاش</option>
-                <option value="فودافون كاش">فودافون كاش</option>
-                <option value="دفع إلكتروني">دفع إلكتروني</option>
-                <option value="آجل / قرض">آجل / قرض</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="row-actions">
-            <button class="btn-primary" onclick="addToCart()">+ إضافة إلى الفاتورة</button>
-            <button type="button" class="btn-accent" onclick="repeatLastCartItem()">🔁 تكرار آخر صنف للتاجر</button>
-          </div>
-          <div id="posMsg" class="msg-box hidden"></div>
-        </div>
-
-        <div class="card">
-          <h3>🧾 الفاتورة الحالية والحاسبة</h3>
-          <div id="cartList"></div>
-          <div style="margin-top:12px; display:flex; justify-content:space-between; align-items:center; background:#f8fafc; padding:10px 12px; border-radius:10px;">
-            <strong>الإجمالي المطلوب:</strong>
-            <span id="cartTotal" style="font-size:21px; font-weight:800; color:var(--primary-dark);">0.00 ج.م</span>
-          </div>
-          <div id="ownerCartProfit" class="admin-only hidden" style="margin-top:6px; font-size:13px; color:var(--success); font-weight:700;"></div>
-
-          <!-- حاسبة سريعة للعامل -->
-          <div class="calc-box">
-            <strong>🧮 حاسبة الباقي والحساب السريع للعامل</strong>
-            <div class="grid-2" style="gap:8px; margin-top:8px;">
-              <div>
-                <label for="paidAmount">المدفوع من العميل (ج.م)</label>
-                <input id="paidAmount" type="number" step="0.5" min="0" placeholder="0.00" oninput="updateChangeCalc()">
-              </div>
-              <div>
-                <label>الباقي للعميل</label>
-                <div id="changeOutput" style="padding:10px 12px; background:#fff; border:1.5px solid var(--border); border-radius:10px; font-weight:800; color:var(--success);">0.00 ج.م</div>
-              </div>
-            </div>
-            <div class="quick-chips">
-              <button type="button" class="chip-btn" onclick="setPaidPreset(10)">10 ج</button>
-              <button type="button" class="chip-btn" onclick="setPaidPreset(20)">20 ج</button>
-              <button type="button" class="chip-btn" onclick="setPaidPreset(50)">50 ج</button>
-              <button type="button" class="chip-btn" onclick="setPaidPreset(100)">100 ج</button>
-              <button type="button" class="chip-btn" onclick="setPaidPreset(200)">200 ج</button>
-              <button type="button" class="chip-btn" onclick="setPaidExact()">المبلغ بالضبط</button>
-            </div>
-            <div class="calc-grid">
-              <button type="button" class="btn-light" onclick="calcAppend('7')">7</button>
-              <button type="button" class="btn-light" onclick="calcAppend('8')">8</button>
-              <button type="button" class="btn-light" onclick="calcAppend('9')">9</button>
-              <button type="button" class="btn-danger" onclick="calcClear()">C</button>
-              <button type="button" class="btn-light" onclick="calcAppend('4')">4</button>
-              <button type="button" class="btn-light" onclick="calcAppend('5')">5</button>
-              <button type="button" class="btn-light" onclick="calcAppend('6')">6</button>
-              <button type="button" class="btn-light" onclick="calcAppend('+')">+</button>
-              <button type="button" class="btn-light" onclick="calcAppend('1')">1</button>
-              <button type="button" class="btn-light" onclick="calcAppend('2')">2</button>
-              <button type="button" class="btn-light" onclick="calcAppend('3')">3</button>
-              <button type="button" class="btn-light" onclick="calcAppend('-')">-</button>
-              <button type="button" class="btn-light" onclick="calcAppend('0')">0</button>
-              <button type="button" class="btn-light" onclick="calcAppend('.')">.</button>
-              <button type="button" class="btn-primary" style="grid-column: span 2;" onclick="calcEval()">=</button>
-            </div>
-          </div>
-
-          <div class="row-actions" style="margin-top:14px;">
-            <button class="btn-accent" onclick="checkoutCart()">✅ إتمام الفاتورة وحفظها</button>
-            <button class="btn-light" onclick="clearCart()">تفريغ السلة</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="card">
-        <h3>📋 الأصناف المتاحة (إضافة سريعة متكررة)</h3>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>الباركود / الكود</th>
-                <th>الصنف</th>
-                <th>القسم</th>
-                <th>سعر البيع</th>
-                <th class="admin-only hidden">سعر الشراء</th>
-                <th>الرصيد</th>
-                <th>إضافة سريعة</th>
-              </tr>
-            </thead>
-            <tbody id="posProductsTable"></tbody>
-          </table>
         </div>
       </div>
     </section>
@@ -666,6 +727,15 @@
                 <option value="مكتبة">مكتبة</option>
                 <option value="خردوات">خردوات</option>
                 <option value="بقالة وفرط">بقالة وفرط</option>
+                <option value="مشروبات وعصائر">مشروبات وعصائر</option>
+                <option value="مخبوزات">مخبوزات</option>
+                <option value="ألبان وأجبان">ألبان وأجبان</option>
+                <option value="سناكس وحلويات">سناكس وحلويات</option>
+                <option value="بقوليات ومعلبات">بقوليات ومعلبات</option>
+                <option value="منظفات">منظفات</option>
+                <option value="بيض">بيض</option>
+                <option value="شاي وقهوة">شاي وقهوة</option>
+                <option value="زيوت وسمن">زيوت وسمن</option>
               </select>
             </div>
             <div class="field">
@@ -807,1245 +877,3 @@
           <div id="payrollSummaryBox" style="background:#f8fafc; border:1.5px solid var(--border); border-radius:12px; padding:12px; margin-bottom:12px; font-size:13px;"></div>
           <button type="button" class="btn-primary" style="width:100%;" onclick="printSalaryReceipt()">🖨️ طباعة وصل القبض بالتفاصيل</button>
         </div>
-      </div>
-
-      <div class="card">
-        <h3>🪪 بطاقات وباركود العمال</h3>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>الاسم</th>
-                <th>المستخدم</th>
-                <th>كود الباركود</th>
-                <th>شكل الباركود</th>
-                <th>سعر الساعة</th>
-                <th>طباعة الكارت</th>
-              </tr>
-            </thead>
-            <tbody id="staffAccountsTable"></tbody>
-          </table>
-        </div>
-      </div>
-
-      <div class="card">
-        <h3>⏱️ سجل الحضور والانصراف وساعات العمل المحسوبة</h3>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>التاريخ</th>
-                <th>العامل</th>
-                <th>الكود</th>
-                <th>الحركة</th>
-                <th>الوقت</th>
-                <th>مدة الوردية المحسوبة</th>
-              </tr>
-            </thead>
-            <tbody id="attendanceTable"></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- تبويب الكاميرا والتسجيل (للمالك فقط) -->
-    <section id="tab-camera" class="tab-panel admin-only hidden">
-      <div class="card">
-        <h3>📹 الكاميرا والتسجيل (للمالك فقط)</h3>
-        <div class="grid-2" style="gap:10px;">
-          <div class="field">
-            <label for="camFacing">اختيار الكاميرا</label>
-            <select id="camFacing">
-              <option value="environment">الكاميرا الخلفية</option>
-              <option value="user">الكاميرا الأمامية</option>
-            </select>
-          </div>
-          <div class="field">
-            <label>التحكم</label>
-            <div class="row-actions">
-              <button class="btn-primary" onclick="startCamera()">تشغيل الكاميرا</button>
-              <button class="btn-light" onclick="stopCamera()">إيقاف الكاميرا</button>
-            </div>
-          </div>
-        </div>
-        <video id="camVideo" autoplay playsinline muted></video>
-        <div class="row-actions" style="margin-top:10px;">
-          <button class="btn-warning" onclick="startRecording()">بدء تسجيل فيديو</button>
-          <button class="btn-danger" onclick="stopRecording()">إيقاف وحفظ التسجيل</button>
-        </div>
-        <div id="camClips" style="margin-top:12px;"></div>
-      </div>
-    </section>
-
-    <!-- تبويب تقفيل اليوم والنسخ الاحتياطي -->
-    <section id="tab-closing" class="tab-panel hidden">
-      <div class="grid-4">
-        <div class="stat-card">
-          <div class="stat-lbl">إجمالي المبيعات (النطاق الظاهر)</div>
-          <div id="statSales" class="stat-val">0.00</div>
-        </div>
-        <div class="stat-card" style="border-top-color: var(--accent);">
-          <div class="stat-lbl">إجمالي الخدمات والعمولات</div>
-          <div id="statServices" class="stat-val" style="color:var(--accent);">0.00</div>
-        </div>
-        <div class="stat-card" style="border-top-color: var(--danger);">
-          <div class="stat-lbl">إجمالي المرتجع</div>
-          <div id="statReturns" class="stat-val" style="color:var(--danger);">0.00</div>
-        </div>
-        <div class="stat-card" style="border-top-color: var(--success);">
-          <div class="stat-lbl">صافي اليوم</div>
-          <div id="statNet" class="stat-val" style="color:var(--success);">0.00</div>
-        </div>
-      </div>
-
-      <div id="ownerProfitSummary" class="card admin-only hidden">
-        <h3>💰 ملخص الربحية (للمالك فقط)</h3>
-        <div id="ownerProfitVal" style="font-size:20px; font-weight:800; color:var(--success);">0.00 ج.م</div>
-      </div>
-
-      <div class="grid-2">
-        <div class="card">
-          <h3>📊 تقفيل اليوم</h3>
-          <p style="font-size:13px; color:var(--muted);">اعتماد ملخص اليوم وحفظه في سجل التقفيالات اليومية.</p>
-          <div class="field">
-            <label for="closeNote">ملاحظات التقفيل</label>
-            <input id="closeNote" type="text" placeholder="مثال: مطابقة الدرج والكاش">
-          </div>
-          <button class="btn-primary" onclick="closeDay()">تقفيل اليوم الآن</button>
-          <div id="closeMsg" class="msg-box hidden"></div>
-        </div>
-
-        <div class="card">
-          <h3>💾 النسخ الاحتياطي والاسترجاع (JSON)</h3>
-          <p style="font-size:13px; color:var(--muted);">صدّر نسخة احتياطية كاملة من بيانات النظام أو استرجع ملف نسخة سابقة.</p>
-          <div class="row-actions" style="margin-bottom:12px;">
-            <button class="btn-accent" onclick="exportBackup()">تصدير نسخة احتياطية</button>
-            <button class="btn-light" onclick="document.getElementById('importFile').click()">استرجاع نسخة</button>
-            <input id="importFile" type="file" accept=".json,application/json" class="hidden" onchange="importBackup(event)">
-          </div>
-          <div id="backupMsg" class="msg-box hidden"></div>
-        </div>
-      </div>
-
-      <div class="card">
-        <h3>سجل التقفيالات اليومية</h3>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>التاريخ والوقت</th>
-                <th>المسؤول</th>
-                <th>المبيعات</th>
-                <th>الخدمات</th>
-                <th>المرتجع</th>
-                <th>الصافي</th>
-                <th class="admin-only hidden">الربح</th>
-                <th>ملاحظات</th>
-              </tr>
-            </thead>
-            <tbody id="closingsTable"></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-  </main>
-</div>
-
-<script>
-const STORAGE_KEY = "doaa_shop_system_v2";
-const SESSION_KEY = "doaa_shop_session_v2";
-
-const DEFAULT_USERS = [
-  { id: "u_admin", name: "ميزو (المالك)", username: "mezo", pass: "mezo.mezo.20", code: "ADMIN", role: "admin", hourlyRate: 0 },
-  { id: "u_w1", name: "أمنية", username: "omnia", pass: "kookoo", code: "W1", role: "staff", hourlyRate: 25 },
-  { id: "u_w2", name: "دنيا", username: "donya", pass: "202020", code: "W2", role: "staff", hourlyRate: 25 }
-];
-
-const DEFAULT_PRODUCTS = [
-  { barcode: "1001", name: "كشكول سلك 100 ورقة", category: "مكتبة", price: 25, cost: 17, stock: 40, noBarcode: false },
-  { barcode: "1002", name: "قلم جاف أزرق", category: "مكتبة", price: 5, cost: 3, stock: 120, noBarcode: false },
-  { barcode: "1003", name: "سكر معبأ 1 كجم", category: "بقالة وفرط", price: 32, cost: 27, stock: 35, noBarcode: false },
-  { barcode: "1004", name: "مشبك ورق علبة", category: "خردوات", price: 12, cost: 8, stock: 18, noBarcode: false },
-  { barcode: "NB-1", name: "خردوات وأصناف سائبة (بدون باركود)", category: "خردوات", price: 10, cost: 6, stock: 25, noBarcode: true }
-];
-
-function createDefaultState() {
-  return {
-    users: DEFAULT_USERS,
-    products: DEFAULT_PRODUCTS,
-    invoices: [],
-    services: [],
-    reps: [],
-    attendance: [],
-    closings: [],
-    lowStockThreshold: 5
-  };
-}
-
-function loadState() {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) {
-      const init = createDefaultState();
-      saveState(init);
-      return init;
-    }
-    const parsed = JSON.parse(raw);
-    const users = Array.isArray(parsed.users) && parsed.users.length ? parsed.users : DEFAULT_USERS;
-    users.forEach(u => {
-      if (typeof u.hourlyRate !== "number") u.hourlyRate = u.role === "staff" ? 25 : 0;
-    });
-    return {
-      users,
-      products: Array.isArray(parsed.products) ? parsed.products : DEFAULT_PRODUCTS,
-      invoices: Array.isArray(parsed.invoices) ? parsed.invoices : [],
-      services: Array.isArray(parsed.services) ? parsed.services : [],
-      reps: Array.isArray(parsed.reps) ? parsed.reps : [],
-      attendance: Array.isArray(parsed.attendance) ? parsed.attendance : [],
-      closings: Array.isArray(parsed.closings) ? parsed.closings : [],
-      lowStockThreshold: Number(parsed.lowStockThreshold) > 0 ? Number(parsed.lowStockThreshold) : 5
-    };
-  } catch (e) {
-    const init = createDefaultState();
-    saveState(init);
-    return init;
-  }
-}
-
-function saveState(st) {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(st));
-}
-
-let state = loadState();
-let currentUser = null;
-let cart = [];
-let lastAddedBarcode = null;
-let camStream = null;
-let scanStream = null;
-let scanTimer = null;
-let workerScanStream = null;
-let workerScanTimer = null;
-let mediaRecorder = null;
-let recChunks = [];
-
-function nowStr() {
-  return new Date().toLocaleString("ar-EG");
-}
-
-function getMonthKey(ts) {
-  const d = ts ? new Date(ts) : new Date();
-  const y = d.getFullYear();
-  const m = String(d.getMonth() + 1).padStart(2, "0");
-  return `${y}-${m}`;
-}
-
-function formatDurationMs(ms) {
-  if (!ms || ms <= 0) return "0 س 0 د";
-  const totalMins = Math.round(ms / 60000);
-  const hrs = Math.floor(totalMins / 60);
-  const mins = totalMins % 60;
-  return `${hrs} س و ${mins} د`;
-}
-
-function fmtMoney(n) {
-  return (Number(n) || 0).toFixed(2) + " ج.م";
-}
-
-function showMsg(id, text, isErr = false) {
-  const el = document.getElementById(id);
-  if (!el) return;
-  el.textContent = text;
-  el.className = "msg-box " + (isErr ? "msg-err" : "msg-ok");
-  el.classList.remove("hidden");
-}
-
-function clearLoginInputs() {
-  const uEl = document.getElementById("loginUser");
-  const pEl = document.getElementById("loginPass");
-  if (uEl) uEl.value = "";
-  if (pEl) pEl.value = "";
-}
-
-function autoRecordWorkerLogin(worker) {
-  if (!worker || worker.role !== "staff") return;
-  const openShift = state.attendance.find(a => a.workerId === worker.id && a.action === "حضور" && !a.closed);
-  if (!openShift) {
-    const nowTs = Date.now();
-    state.attendance.unshift({
-      id: "ATT-" + nowTs,
-      date: nowStr(),
-      timestamp: nowTs,
-      monthKey: getMonthKey(nowTs),
-      workerId: worker.id,
-      workerName: worker.name,
-      workerCode: worker.code,
-      action: "حضور",
-      closed: false,
-      durationMs: 0
-    });
-    saveState(state);
-  }
-}
-
-function closeOpenWorkerShift(worker) {
-  if (!worker || worker.role !== "staff") return null;
-  const openShift = state.attendance.find(a => a.workerId === worker.id && a.action === "حضور" && !a.closed);
-  const nowTs = Date.now();
-  let durationMs = 0;
-  if (openShift && openShift.timestamp) {
-    durationMs = Math.max(0, nowTs - openShift.timestamp);
-    openShift.closed = true;
-    openShift.checkoutTs = nowTs;
-    openShift.durationMs = durationMs;
-  }
-  state.attendance.unshift({
-    id: "ATT-" + (nowTs + 1),
-    date: nowStr(),
-    timestamp: nowTs,
-    monthKey: getMonthKey(nowTs),
-    workerId: worker.id,
-    workerName: worker.name,
-    workerCode: worker.code,
-    action: "انصراف",
-    durationMs
-  });
-  saveState(state);
-  return durationMs;
-}
-
-function handleLogin() {
-  const uInput = document.getElementById("loginUser").value.trim();
-  const pInput = document.getElementById("loginPass").value;
-  const uLower = uInput.toLowerCase();
-  const uUpper = uInput.toUpperCase();
-
-  const found = state.users.find(u =>
-    (u.username.toLowerCase() === uLower || u.code.toUpperCase() === uUpper) &&
-    u.pass === pInput
-  );
-
-  if (!found) {
-    showMsg("loginMsg", "بيانات الدخول غير صحيحة. تأكد من اسم المستخدم أو الكود وكلمة المرور.", true);
-    return;
-  }
-
-  currentUser = found;
-  sessionStorage.setItem(SESSION_KEY, found.id);
-  document.getElementById("loginMsg").classList.add("hidden");
-  clearLoginInputs();
-
-  if (found.role === "staff") {
-    autoRecordWorkerLogin(found);
-  }
-
-  enterApp();
-}
-
-function logout() {
-  stopCamera();
-  stopPosScanner();
-  stopWorkerScanner();
-  if (currentUser && currentUser.role === "staff") {
-    closeOpenWorkerShift(currentUser);
-  }
-  currentUser = null;
-  cart = [];
-  lastAddedBarcode = null;
-  sessionStorage.removeItem(SESSION_KEY);
-  clearLoginInputs();
-  document.getElementById("appScreen").classList.add("hidden");
-  document.getElementById("loginScreen").classList.remove("hidden");
-}
-
-function workerSelfCheckout() {
-  if (!currentUser || currentUser.role !== "staff") return;
-  const dur = closeOpenWorkerShift(currentUser);
-  renderWorkerShiftBanner();
-  alert(`تم تسجيل انصرافك بنجاح (${currentUser.name}). مدة الوردية: ${formatDurationMs(dur)}`);
-}
-
-function renderWorkerShiftBanner() {
-  const banner = document.getElementById("workerShiftBanner");
-  if (!banner) return;
-  if (!currentUser || currentUser.role !== "staff") {
-    banner.classList.add("hidden");
-    return;
-  }
-  banner.classList.remove("hidden");
-  const openShift = state.attendance.find(a => a.workerId === currentUser.id && a.action === "حضور" && !a.closed);
-  const stText = document.getElementById("shiftStatusText");
-  const subText = document.getElementById("shiftTimeSub");
-  if (openShift) {
-    stText.textContent = `⏱️ ورديتك مفتوحة الآن (${currentUser.name} - باركود: ${currentUser.code})`;
-    subText.textContent = `تم تسجيل الحضور تلقائياً عند الدخول: ${openShift.date} — سيتم حساب ساعات العمل تلقائياً عند الانصراف أو الخروج.`;
-  } else {
-    stText.textContent = `✅ تم تسجيل انصرافك لليوم (${currentUser.name})`;
-    subText.textContent = "يمكنك تسجيل الدخول مجدداً لبدء وردية جديدة.";
-  }
-}
-
-function enterApp() {
-  document.getElementById("loginScreen").classList.add("hidden");
-  document.getElementById("appScreen").classList.remove("hidden");
-
-  const isAdmin = currentUser.role === "admin";
-  const roleLabel = isAdmin ? "المالك" : "عامل";
-  document.getElementById("currentUserBadge").textContent =
-    `${currentUser.name} (${currentUser.code}) - ${roleLabel}`;
-
-  document.querySelectorAll(".admin-only").forEach(el => {
-    if (isAdmin) {
-      el.classList.remove("hidden");
-    } else {
-      el.classList.add("hidden");
-    }
-  });
-
-  const thrInput = document.getElementById("lowStockThreshold");
-  if (thrInput) thrInput.value = state.lowStockThreshold;
-
-  const payMonth = document.getElementById("payMonthInput");
-  if (payMonth && !payMonth.value) payMonth.value = getMonthKey();
-
-  renderWorkerShiftBanner();
-  switchTab("pos");
-  renderAll();
-}
-
-function switchTab(tabName) {
-  const isAdmin = currentUser?.role === "admin";
-  if ((tabName === "staff" || tabName === "camera") && !isAdmin) {
-    tabName = "pos";
-  }
-  if (tabName !== "camera") stopCamera();
-  if (tabName !== "pos") stopPosScanner();
-  if (tabName !== "staff") stopWorkerScanner();
-
-  document.querySelectorAll(".tab-panel").forEach(p => p.classList.add("hidden"));
-  document.querySelectorAll(".icon-tile").forEach(b => b.classList.remove("active"));
-
-  const panel = document.getElementById("tab-" + tabName);
-  const btn = document.querySelector(`.icon-tile[data-tab="${tabName}"]`);
-  if (panel) panel.classList.remove("hidden");
-  if (btn) btn.classList.add("active");
-}
-
-function getVisibleInvoices() {
-  if (!currentUser) return [];
-  if (currentUser.role === "admin") return state.invoices;
-  return state.invoices.filter(inv => inv.userId === currentUser.id);
-}
-
-function getVisibleServices() {
-  if (!currentUser) return [];
-  if (currentUser.role === "admin") return state.services;
-  return state.services.filter(s => s.userId === currentUser.id);
-}
-
-function renderAll() {
-  renderWorkerShiftBanner();
-  renderLowStockAlert();
-  renderProductsList();
-  renderCart();
-  renderInvoices();
-  renderServices();
-  renderInventoryAndReps();
-  renderStaffAndAttendance();
-  renderClosingStats();
-}
-
-function updateLowStockThreshold() {
-  const val = parseInt(document.getElementById("lowStockThreshold").value, 10);
-  state.lowStockThreshold = val > 0 ? val : 5;
-  saveState(state);
-  renderLowStockAlert();
-  renderInventoryAndReps();
-}
-
-function renderLowStockAlert() {
-  const banner = document.getElementById("lowStockBanner");
-  if (!banner) return;
-  const threshold = state.lowStockThreshold || 5;
-  const lowItems = state.products.filter(p => Number(p.stock) <= threshold);
-  if (!lowItems.length) {
-    banner.classList.add("hidden");
-    banner.innerHTML = "";
-    return;
-  }
-  const names = lowItems.map(p => `${p.name} (متبقي: ${p.stock})`).join(" • ");
-  banner.innerHTML = `⚠️ <strong>تنبيه نقص المخزون (الحد ≤ ${threshold}):</strong> ${names}`;
-  banner.classList.remove("hidden");
-}
-
-function stepPosQty(delta) {
-  const el = document.getElementById("posQty");
-  const cur = parseInt(el.value, 10) || 1;
-  el.value = Math.max(1, cur + delta);
-}
-
-function repeatLastCartItem() {
-  const targetCode = lastAddedBarcode || (cart.length ? cart[cart.length - 1].barcode : null);
-  if (!targetCode) {
-    showMsg("posMsg", "لا يوجد صنف سابق لتكراره.", true);
-    return;
-  }
-  quickAdd(targetCode);
-}
-
-function addSelectedNoBarcode() {
-  const code = document.getElementById("noBarcodeSelect")?.value;
-  if (!code) {
-    showMsg("posMsg", "لا توجد أصناف بدون باركود متاحة.", true);
-    return;
-  }
-  quickAdd(code);
-}
-
-function handleBarcodeEnter(e) {
-  if (e.key !== "Enter") return;
-  e.preventDefault();
-  const q = (document.getElementById("posSearch").value || "").trim().toLowerCase();
-  if (!q) return;
-  const exact = state.products.find(p => p.barcode.toLowerCase() === q);
-  if (exact) {
-    quickAdd(exact.barcode);
-    document.getElementById("posSearch").value = "";
-    renderProductsList();
-  }
-}
-
-async function togglePosScanner() {
-  if (!currentUser) return;
-  if (scanStream) {
-    stopPosScanner();
-    return;
-  }
-  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-    showMsg("posMsg", "الكاميرا غير مدعومة في هذا المتصفح.", true);
-    return;
-  }
-  try {
-    scanStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" }, audio: false });
-    const vid = document.getElementById("posScanVideo");
-    vid.srcObject = scanStream;
-    vid.classList.remove("hidden");
-
-    if ("BarcodeDetector" in window) {
-      const detector = new BarcodeDetector();
-      scanTimer = setInterval(async () => {
-        if (!vid.videoWidth) return;
-        try {
-          const codes = await detector.detect(vid);
-          if (codes && codes.length) {
-            const rawVal = (codes[0].rawValue || "").trim();
-            const match = state.products.find(p => p.barcode.toLowerCase() === rawVal.toLowerCase());
-            if (match) {
-              quickAdd(match.barcode);
-              stopPosScanner();
-            }
-          }
-        } catch (_) {}
-      }, 450);
-    }
-  } catch (_) {
-    showMsg("posMsg", "تعذر فتح كاميرا الباركود.", true);
-  }
-}
-
-function stopPosScanner() {
-  if (scanTimer) {
-    clearInterval(scanTimer);
-    scanTimer = null;
-  }
-  if (scanStream) {
-    scanStream.getTracks().forEach(t => t.stop());
-    scanStream = null;
-  }
-  const vid = document.getElementById("posScanVideo");
-  if (vid) {
-    vid.srcObject = null;
-    vid.classList.add("hidden");
-  }
-}
-
-function renderProductsList() {
-  const q = (document.getElementById("posSearch")?.value || "").trim().toLowerCase();
-  const sel = document.getElementById("posProductSelect");
-  const noBarSel = document.getElementById("noBarcodeSelect");
-  const tbody = document.getElementById("posProductsTable");
-  const noBarBox = document.getElementById("noBarcodeQuickList");
-  if (!sel || !tbody) return;
-
-  const isAdmin = currentUser?.role === "admin";
-  const noBarItems = state.products.filter(p => p.noBarcode || p.barcode.toUpperCase().startsWith("NB-"));
-
-  if (noBarSel) {
-    noBarSel.innerHTML = noBarItems.length
-      ? noBarItems.map(p => `<option value="${p.barcode}">${p.name} (${p.price} ج.م - متاح: ${p.stock})</option>`).join("")
-      : `<option value="">لا توجد أصناف بدون باركود</option>`;
-  }
-
-  if (noBarBox) {
-    noBarBox.innerHTML = noBarItems.length
-      ? noBarItems.map(p => `<button type="button" class="chip-btn" onclick="quickAdd('${p.barcode}')">${p.name} (${p.price} ج.م)</button>`).join("")
-      : `<span style="font-size:12px; color:var(--muted);">لا توجد أصناف بدون باركود مضافة بعد.</span>`;
-  }
-
-  const filtered = state.products.filter(p =>
-    !q || p.name.toLowerCase().includes(q) || p.barcode.toLowerCase().includes(q)
-  );
-
-  sel.innerHTML = filtered.map(p =>
-    `<option value="${p.barcode}">${p.name} (${p.price} ج.م - متاح: ${p.stock})</option>`
-  ).join("");
-
-  if (!filtered.length) {
-    sel.innerHTML = `<option value="">لا توجد أصناف مطابقة</option>`;
-  }
-
-  tbody.innerHTML = filtered.map(p => `
-    <tr>
-      <td>${p.barcode}</td>
-      <td><strong>${p.name}</strong></td>
-      <td>${p.category}</td>
-      <td>${fmtMoney(p.price)}</td>
-      <td class="admin-only ${isAdmin ? "" : "hidden"}">${fmtMoney(p.cost || 0)}</td>
-      <td>${p.stock}</td>
-      <td>
-        <div class="row-actions">
-          <button class="btn-light" style="padding:5px 9px;" onclick="quickAdd('${p.barcode}')">+1</button>
-          <button class="btn-light" style="padding:5px 9px;" onclick="quickAddQty('${p.barcode}', 5)">+5</button>
-          <button class="btn-light" style="padding:5px 9px;" onclick="quickAddQty('${p.barcode}', 10)">+10</button>
-        </div>
-      </td>
-    </tr>
-  `).join("");
-}
-
-function quickAdd(barcode) {
-  document.getElementById("posProductSelect").value = barcode;
-  document.getElementById("posQty").value = 1;
-  addToCart();
-}
-
-function quickAddQty(barcode, qty) {
-  document.getElementById("posProductSelect").value = barcode;
-  document.getElementById("posQty").value = qty;
-  addToCart();
-}
-
-function addToCart() {
-  const barcode = document.getElementById("posProductSelect").value;
-  const qty = parseInt(document.getElementById("posQty").value, 10);
-  if (!barcode || isNaN(qty) || qty < 1) {
-    showMsg("posMsg", "اختر صنفاً وكمية صحيحة.", true);
-    return;
-  }
-  const prod = state.products.find(p => p.barcode === barcode);
-  if (!prod) return;
-
-  const existing = cart.find(i => i.barcode === barcode);
-  const newQty = (existing ? existing.qty : 0) + qty;
-  if (newQty > prod.stock) {
-    showMsg("posMsg", `الرصيد المتاح للصنف "${prod.name}" هو ${prod.stock} فقط.`, true);
-    return;
-  }
-
-  if (existing) {
-    existing.qty = newQty;
-  } else {
-    cart.push({ barcode: prod.barcode, name: prod.name, price: prod.price, cost: prod.cost || 0, qty });
-  }
-  lastAddedBarcode = barcode;
-  document.getElementById("posMsg").classList.add("hidden");
-  renderCart();
-}
-
-function changeCartItemQty(idx, delta) {
-  const item = cart[idx];
-  if (!item) return;
-  const prod = state.products.find(p => p.barcode === item.barcode);
-  const nextQty = item.qty + delta;
-  if (nextQty <= 0) {
-    cart.splice(idx, 1);
-  } else {
-    if (prod && nextQty > prod.stock) {
-      showMsg("posMsg", `الرصيد المتاح للصنف "${item.name}" هو ${prod.stock} فقط.`, true);
-      return;
-    }
-    item.qty = nextQty;
-  }
-  renderCart();
-}
-
-function removeFromCart(idx) {
-  cart.splice(idx, 1);
-  renderCart();
-}
-
-function clearCart() {
-  cart = [];
-  renderCart();
-}
-
-function getCartTotalAmount() {
-  return cart.reduce((sum, item) => sum + item.price * item.qty, 0);
-}
-
-function renderCart() {
-  const box = document.getElementById("cartList");
-  const totalEl = document.getElementById("cartTotal");
-  const profitEl = document.getElementById("ownerCartProfit");
-  if (!box || !totalEl) return;
-
-  if (!cart.length) {
-    box.innerHTML = `<div style="color:var(--muted); font-size:13px;">السلة فارغة حالياً.</div>`;
-    totalEl.textContent = fmtMoney(0);
-    if (profitEl) profitEl.textContent = "";
-    updateChangeCalc();
-    return;
-  }
-
-  let total = 0;
-  let costSum = 0;
-  box.innerHTML = cart.map((item, idx) => {
-    const line = item.price * item.qty;
-    total += line;
-    costSum += (item.cost || 0) * item.qty;
-    return `
-      <div class="cart-item">
-        <div>
-          <strong>${item.name}</strong><br>
-          <span style="font-size:12px; color:var(--muted);">${item.qty} × ${fmtMoney(item.price)} = ${fmtMoney(line)}</span>
-        </div>
-        <div class="row-actions">
-          <button class="btn-light" style="padding:5px 9px; font-size:12px;" onclick="changeCartItemQty(${idx}, -1)">-</button>
-          <button class="btn-accent" style="padding:5px 9px; font-size:12px;" onclick="changeCartItemQty(${idx}, 1)">+</button>
-          <button class="btn-danger" style="padding:5px 9px; font-size:12px;" onclick="removeFromCart(${idx})">حذف</button>
-        </div>
-      </div>
-    `;
-  }).join("");
-
-  totalEl.textContent = fmtMoney(total);
-  if (profitEl && currentUser?.role === "admin") {
-    profitEl.textContent = `ربح السلة التقديري: ${fmtMoney(total - costSum)}`;
-  }
-  updateChangeCalc();
-}
-
-function setPaidPreset(val) {
-  const input = document.getElementById("paidAmount");
-  input.value = val;
-  updateChangeCalc();
-}
-
-function setPaidExact() {
-  const input = document.getElementById("paidAmount");
-  input.value = getCartTotalAmount().toFixed(2);
-  updateChangeCalc();
-}
-
-function calcAppend(ch) {
-  const input = document.getElementById("paidAmount");
-  input.value = (input.value || "") + ch;
-  if (!["+", "-"].includes(ch)) updateChangeCalc();
-}
-
-function calcEval() {
-  const input = document.getElementById("paidAmount");
-  const expr = (input.value || "").replace(/[^0-9.+\-]/g, "");
-  if (!expr) return;
-  try {
-    const parts = expr.split(/(?=[+-])/);
-    const sum = parts.reduce((acc, p) => acc + (parseFloat(p) || 0), 0);
-    input.value = sum.toFixed(2);
-    updateChangeCalc();
-  } catch (_) {}
-}
-
-function calcClear() {
-  const input = document.getElementById("paidAmount");
-  input.value = "";
-  updateChangeCalc();
-}
-
-function updateChangeCalc() {
-  const out = document.getElementById("changeOutput");
-  const paid = parseFloat(document.getElementById("paidAmount")?.value) || 0;
-  const total = getCartTotalAmount();
-  if (!out) return;
-  const diff = paid - total;
-  if (paid === 0) {
-    out.textContent = fmtMoney(0);
-    out.style.color = "var(--muted)";
-  } else if (diff >= 0) {
-    out.textContent = fmtMoney(diff);
-    out.style.color = "var(--success)";
-  } else {
-    out.textContent = "ناقص " + fmtMoney(Math.abs(diff));
-    out.style.color = "var(--danger)";
-  }
-}
-
-function checkoutCart() {
-  if (!cart.length) {
-    showMsg("posMsg", "أضف أصنافاً أولاً قبل إتمام الفاتورة.", true);
-    return;
-  }
-
-  for (const item of cart) {
-    const prod = state.products.find(p => p.barcode === item.barcode);
-    if (!prod || prod.stock < item.qty) {
-      showMsg("posMsg", `نفاد أو نقص رصيد الصنف "${item.name}".`, true);
-      return;
-    }
-  }
-
-  let total = 0;
-  let profit = 0;
-  for (const item of cart) {
-    const prod = state.products.find(p => p.barcode === item.barcode);
-    prod.stock -= item.qty;
-    const lineTotal = item.price * item.qty;
-    total += lineTotal;
-    profit += (item.price - (prod.cost || 0)) * item.qty;
-  }
-
-  const payment = document.getElementById("posPayment").value;
-  const inv = {
-    id: "INV-" + Date.now().toString().slice(-6),
-    date: nowStr(),
-    userId: currentUser.id,
-    userName: currentUser.name,
-    userCode: currentUser.code,
-    payment,
-    items: cart.map(x => ({ ...x })),
-    total,
-    profit,
-    status: "مكتملة"
-  };
-
-  state.invoices.unshift(inv);
-  saveState(state);
-  cart = [];
-  calcClear();
-  renderAll();
-  showMsg("posMsg", `تم حفظ الفاتورة رقم ${inv.id} بإجمالي ${fmtMoney(total)}.`);
-}
-
-function printInvoice(invId) {
-  const inv = state.invoices.find(i => i.id === invId);
-  if (!inv) return;
-  const w = window.open("", "_blank", "width=380,height=600");
-  if (!w) return;
-  const rows = inv.items.map(it =>
-    `<tr><td>${it.name}</td><td>${it.qty}</td><td>${(it.price * it.qty).toFixed(2)}</td></tr>`
-  ).join("");
-  w.document.write(`
-    <html dir="rtl"><head><title>${inv.id}</title>
-    <style>body{font-family:Tahoma,Arial;padding:12px;font-size:13px;}table{width:100%;border-collapse:collapse;}td,th{border-bottom:1px dashed #999;padding:5px;text-align:right;}</style>
-    </head><body>
-    <h3 style="text-align:center;margin:0;">مكتبة وخردوات الدعاء</h3>
-    <p style="text-align:center;margin:4px 0 10px;">فاتورة: ${inv.id} | ${inv.date}</p>
-    <p>البائع: ${inv.userName} | الدفع: ${inv.payment}</p>
-    <table><thead><tr><th>الصنف</th><th>الكمية</th><th>الإجمالي</th></tr></thead><tbody>${rows}</tbody></table>
-    <h3>الإجمالي: ${fmtMoney(inv.total)}</h3>
-    <script>window.print();<\/script>
-    </body></html>
-  `);
-  w.document.close();
-}
-
-function renderInvoices() {
-  const tbody = document.getElementById("invoicesTable");
-  const note = document.getElementById("invoicePrivacyNote");
-  const title = document.getElementById("invoicesTitle");
-  if (!tbody || !note || !title) return;
-
-  const isAdmin = currentUser.role === "admin";
-
-  if (isAdmin) {
-    title.textContent = "🧾 جميع فواتير المحل";
-    note.textContent = "وضع المالك: تظهر فواتير جميع العمال";
-    note.className = "badge b-ok";
-  } else {
-    title.textContent = `🧾 فواتيري الخاصة (${currentUser.name})`;
-    note.textContent = "تظهر فواتيرك فقط ولا تظهر فواتير العمال الآخرين";
-    note.className = "badge b-warn";
-  }
-
-  const list = getVisibleInvoices();
-  if (!list.length) {
-    tbody.innerHTML = `<tr><td colspan="${isAdmin ? 8 : 7}" style="text-align:center; color:var(--muted);">لا توجد فواتير مسجلة.</td></tr>`;
-    return;
-  }
-
-  tbody.innerHTML = list.map(inv => {
-    const isReturned = inv.status === "مرتجع";
-    const invProfit = isReturned ? 0 : (inv.profit || 0);
-    return `
-      <tr>
-        <td><strong>${inv.id}</strong></td>
-        <td>${inv.date}</td>
-        <td>${inv.userName} (${inv.userCode})</td>
-        <td>${inv.payment}</td>
-        <td>${fmtMoney(inv.total)}</td>
-        <td class="admin-only ${isAdmin ? "" : "hidden"}">${fmtMoney(invProfit)}</td>
-        <td><span class="badge ${isReturned ? "b-bad" : "b-ok"}">${inv.status}</span></td>
-        <td>
-          <div class="row-actions">
-            <button class="btn-light" style="padding:5px 8px; font-size:12px;" onclick="printInvoice('${inv.id}')">🖨️ طباعة</button>
-            ${isReturned ? "" : `<button class="btn-warning" style="padding:5px 8px; font-size:12px;" onclick="returnInvoice('${inv.id}')">مرتجع</button>`}
-          </div>
-        </td>
-      </tr>
-    `;
-  }).join("");
-}
-
-function returnInvoice(invId) {
-  const inv = state.invoices.find(i => i.id === invId);
-  if (!inv || inv.status === "مرتجع") return;
-
-  for (const item of inv.items) {
-    const prod = state.products.find(p => p.barcode === item.barcode);
-    if (prod) prod.stock += item.qty;
-  }
-  inv.status = "مرتجع";
-  saveState(state);
-  renderAll();
-  showMsg("invMsg", `تم تسجيل مرتجع الفاتورة ${inv.id} وإعادة الأصناف للمخزون.`);
-}
-
-function addServiceTx() {
-  const type = document.getElementById("srvType").value;
-  const details = document.getElementById("srvDetails").value.trim();
-  const amount = parseFloat(document.getElementById("srvAmount").value) || 0;
-  const fee = parseFloat(document.getElementById("srvFee").value) || 0;
-
-  if (!details && amount <= 0 && fee <= 0) {
-    showMsg("srvMsg", "أدخل بيان العملية أو المبلغ.", true);
-    return;
-  }
-
-  state.services.unshift({
-    id: "SRV-" + Date.now().toString().slice(-6),
-    date: nowStr(),
-    userId: currentUser.id,
-    userName: currentUser.name,
-    type,
-    details: details || "-",
-    amount,
-    fee
-  });
-
-  saveState(state);
-  document.getElementById("srvDetails").value = "";
-  document.getElementById("srvAmount").value = "";
-  document.getElementById("srvFee").value = "0";
-  renderAll();
-  showMsg("srvMsg", "تم تسجيل عملية الخدمة بنجاح.");
-}
-
-function renderServices() {
-  const tbody = document.getElementById("servicesTable");
-  if (!tbody) return;
-  const list = getVisibleServices();
-
-  const topupSum = list.filter(s => s.type.includes("شحن") || s.type.includes("دفع")).reduce((a, s) => a + (Number(s.amount) || 0), 0);
-  const vfOutSum = list.filter(s => s.type.includes("تحويل")).reduce((a, s) => a + (Number(s.amount) || 0), 0);
-  const vfInSum = list.filter(s => s.type.includes("استلام")).reduce((a, s) => a + (Number(s.amount) || 0), 0);
-  const feeSum = list.reduce((a, s) => a + (Number(s.fee) || 0), 0);
-
-  if (document.getElementById("srvStatTopup")) document.getElementById("srvStatTopup").textContent = fmtMoney(topupSum);
-  if (document.getElementById("srvStatVfOut")) document.getElementById("srvStatVfOut").textContent = fmtMoney(vfOutSum);
-  if (document.getElementById("srvStatVfIn")) document.getElementById("srvStatVfIn").textContent = fmtMoney(vfInSum);
-  if (document.getElementById("srvStatFees")) document.getElementById("srvStatFees").textContent = fmtMoney(feeSum);
-
-  if (!list.length) {
-    tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:var(--muted);">لا توجد عمليات مسجلة.</td></tr>`;
-    return;
-  }
-  tbody.innerHTML = list.map(s => `
-    <tr>
-      <td>${s.date}</td>
-      <td><strong>${s.type}</strong></td>
-      <td>${s.details}</td>
-      <td>${fmtMoney(s.amount)}</td>
-      <td>${fmtMoney(s.fee)}</td>
-      <td>${s.userName}</td>
-    </tr>
-  `).join("");
-}
-
-function toggleNoBarcodeField() {
-  const checked = document.getElementById("invNoBarcode").checked;
-  const bInput = document.getElementById("invBarcode");
-  if (checked) {
-    bInput.value = "";
-    bInput.disabled = true;
-    bInput.placeholder = "يتم توليد كود تلقائي (NB-...)";
-  } else {
-    bInput.disabled = false;
-    bInput.placeholder = "مثال: 1005 أو اتركه فارغاً";
-  }
-}
-
-function saveInventoryItem() {
-  const noBarChecked = document.getElementById("invNoBarcode").checked;
-  let barcode = document.getElementById("invBarcode").value.trim();
-  const name = document.getElementById("invName").value.trim();
-  const category = document.getElementById("invCat").value;
-  const price = parseFloat(document.getElementById("invPrice").value) || 0;
-  const cost = currentUser?.role === "admin" ? (parseFloat(document.getElementById("invCost").value) || 0) : 0;
-  const stock = parseInt(document.getElementById("invStock").value, 10) || 0;
-
-  if (!name) {
-    showMsg("invMsg", "أدخل اسم الصنف.", true);
-    return;
-  }
-
-  if (noBarChecked || !barcode) {
-    barcode = "NB-" + Date.now().toString().slice(-5);
-  }
-
-  const existing = state.products.find(p => p.barcode === barcode);
-  if (existing) {
-    existing.name = name;
-    existing.category = category;
-    existing.price = price;
-    if (currentUser?.role === "admin" && cost > 0) existing.cost = cost;
-    existing.stock = stock;
-    existing.noBarcode = noBarChecked || barcode.toUpperCase().startsWith("NB-");
-    showMsg("invMsg", `تم تحديث الصنف "${name}".`);
-  } else {
-    state.products.push({
-      barcode,
-      name,
-      category,
-      price,
-      cost,
-      stock,
-      noBarcode: noBarChecked || barcode.toUpperCase().startsWith("NB-")
-    });
-    showMsg("invMsg", `تمت إضافة الصنف "${name}" بكود (${barcode}).`);
-  }
-
-  saveState(state);
-  document.getElementById("invBarcode").value = "";
-  document.getElementById("invName").value = "";
-  document.getElementById("invNoBarcode").checked = false;
-  toggleNoBarcodeField();
-  renderAll();
-}
-
-function addRepLog() {
-  const repName = document.getElementById("repName").value.trim();
-  const type = document.getElementById("repType").value;
-  const amount = parseFloat(document.getElementById("repAmount").value) || 0;
-  const notes = document.getElementById("repNotes").value.trim();
-
-  if (!repName) return;
-
-  state.reps.unshift({
-    date: nowStr(),
-    repName,
-    type,
-    amount,
-    notes: notes || "-"
-  });
-  saveState(state);
-  document.getElementById("repName").value = "";
-  document.getElementById("repAmount").value = "0";
-  document.getElementById("repNotes").value = "";
-  renderInventoryAndReps();
-}
-
-function renderInventoryAndReps() {
-  const invBody = document.getElementById("inventoryTable");
-  const repBody = document.getElementById("repsTable");
-  const isAdmin = currentUser?.role === "admin";
-  const threshold = state.lowStockThreshold || 5;
-
-  if (invBody) {
-    invBody.innerHTML = state.products.map(p => {
-      const low = p.stock <= threshold;
-      return `
-        <tr>
-          <td>${p.barcode}</td>
-          <td><strong>${p.name}</strong></td>
-          <td>${p.category}</td>
-          <td>${fmtMoney(p.price)}</td>
-          <td class="admin-only ${isAdmin ? "" : "hidden"}">${fmtMoney(p.cost || 0)}</td>
-          <td>${p.stock}</td>
-          <td><span class="badge ${low ? "b-bad" : "b-ok"}">${low ? "منخفض" : "متوفر"}</span></td>
-        </tr>
-      `;
-    }).join("");
-  }
-  if (repBody) {
-    repBody.innerHTML = state.reps.length ? state.reps.map(r => `
-      <tr>
-        <td>${r.date}</td>
-        <td>${r.repName}</td>
-        <td>${r.type}</td>
-        <td>${fmtMoney(r.amount)}</td>
-        <td>${r.notes}</td>
-      </tr>
-    `).join("") : `<tr><td colspan="5" style="text-align:center; color:var(--muted);">لا توجد حركات مناديب.</td></tr>`;
-  }
-}
-
-/* ====== باركود العمال وحساب ساعات العمل والقبض (للمالك فقط) ====== */
-
-function handleWorkerBarcodeEnter(e) {
-  if (e.key !== "Enter") return;
-  e.preventDefault();
-  const code = (document.getElementById("workerBarcodeScan")?.value || "").trim().toUpperCase();
-  if (!code) return;
-  const worker = state.users.find(u => u.role === "staff" && u.code.toUpperCase() === code);
-  if (!worker) {
-    showMsg("attMsg", `كود باركود غير مطابق لأي عامل (${code}).`, true);
-    return;
-  }
-  document.getElementById("attStaffSelect").value = worker.id;
-  document.getElementById("workerBarcodeScan").value = "";
-  const hasOpen = state.attendance.some(a => a.workerId === worker.id && a.action === "حضور" && !a.closed);
-  recordAttendance(hasOpen ? "انصراف" : "حضور");
-}
-
-async function toggleWorkerScanner() {
-  if (currentUser?.role !== "admin") return;
-  if (workerScanStream) {
-    stopWorkerScanner();
-    return;
-  }
-  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-    showMsg("attMsg", "الكاميرا غير مدعومة في هذا المتصفح.", true);
-    return;
-  }
-  try {
-    workerScanStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" }, audio: false });
-    const vid = document.getElementById("workerScanVideo");
-    vid.srcObject = workerScanStream;
-    vid.classList.remove("hidden");
-
-    if ("BarcodeDetector" in window) {
-      const detector = new BarcodeDetector();
-      workerScanTimer = setInterval(async () => {
-        if (!vid.videoWidth) return;
-        try {
-          const codes = await detector.detect(vid);
-          if (codes && codes.length) {
-            const rawVal = (codes[0].rawValue || "").trim().toUpperCase();
-            const worker = state.users.find(u => u.role === "staff" && u.code.toUpperCase() === rawVal);
-            if (worker) {
-              document.getElementById("attStaffSelect").value = worker.id;
-              const hasOpen = state.attendance.some(a => a.workerId === worker.id && a.action === "حضور" && !a.closed);
-              recordAttendance(hasOpen ? "انصراف" : "حضور");
-              stopWorkerScanner();
-            }
-          }
-        } catch (_) {}
-      }, 450);
-    }
-  } catch (_) {
-    showMsg("attMsg", "تعذر تشغيل كاميرا مسح كارت العامل.", true);
-  }
-}
-
-function stopWorkerScanner() {
-  if (workerScanTimer) {
-    clearInterval(workerScanTimer);
-    workerScanTimer = null;
-  }
-  if (workerScanStream) {
-    workerScanStream.getTracks().forEach(t => t.stop());
-    workerScanStream = null;
-  }
-  const vid = document.getElementById("workerScanVideo");
-  if (vid) {
-    vid.srcObject = null;
-    vid.classList.add("hidden");
-  }
-}
-
-function printWorkerBadge(workerId) {
-  const w = state.users.find(u => u.id === workerId);
-  if (!w) return;
-  const win = window.open("", "_blank", "width=340,height=420");
-  if (!win) return;
-  win.document.write(`
-    <html dir="rtl"><head><title>كارت العامل - ${w.name}</title>
-    <style>
-      body{font-family:Tahoma,Arial;padding:20px;text-align:center;}
-      .card{border:2px solid #1e3a8a;border-radius:14px;padding:18px;max-width:260px;margin:auto;}
-      .bars{height:48px;margin:14px auto;width:190px;background:repeating-linear-gradient(90deg,#000 0px,#000 3px,#fff 3px,#fff 6px,#000 6px,#000 10px,#fff 10px,#fff 13px);}
-    </style></head><body>
-    <div class="card">
-      <h3 style="margin:0;color:#1e3a8a;">مكتبة وخردوات الدعاء</h3>
-      <p style="font-size:12px;color:#555;margin:4px 0 12px;">بطاقة حضور وانصراف موظف</p>
-      <h2 style="margin:6px 0;">${w.name}</h2>
-      <div class="bars"></div>
-      <div style="font-size:18px;font-weight:bold;letter-spacing:3px;">${w.code}</div>
-      <p style="font-size:11px;color:#666;margin-top:10px;">اسم المستخدم: ${w.username}</p>
-    </div>
-    <script>window.print();<\/script>
-    </body></html>
-  `);
-  win.document.close();
-}
-
-function saveWorkerHourlyRate() {
-  if (currentUser?.role !== "admin") return;
-  const workerId = document.getElementById("payWorkerSelect")?.value;
-  const rate = parseFloat(document.getElementById("payHourlyRate")?.value) || 0;
-  const w = state.users.find(u => u.id === workerId);
-  if (!w) return;
-  w.hourlyRate = rate;
-  saveState(state);
-  renderStaffAndAttendance();
-  showMsg("attMsg", `تم حفظ سعر الساعة للعامل ${w.name} (${fmtMoney(rate)} / ساعة).`);
-}
-
-function getWorkerMonthlyPayrollData(workerId, monthKey) {
-  const w = state.users.find(u => u.id === workerId);
-  const logs = state.attendance.filter(a => {
-    const mk = a.monthKey || (a.timestamp ? getMonthKey(a.timestamp) : getMonthKey());
-    return a.workerId === workerId && mk === monthKey;
-  });
-
-  const completedShifts = logs.filter(a => a.action === "انصراف" && (a.durationMs || 0) > 0);
-  const openShift = logs.find(a => a.action === "حضور" && !a.closed);
-  let totalMs = completedShifts.reduce((acc, a) => acc + (Number(a.durationMs) || 0), 0);
-  if (openShift && openShift.timestamp) {
-    totalMs += Math.max(0, Date.now() - openShift.timestamp);
-  }
-  const totalHours = totalMs / 3600000;
-  const rate = Number(document.getElementById("payHourlyRate")?.value ?? w?.hourlyRate ?? 0);
-  const bonus = Number(document.getElementById("payBonusInput")?.value ?? 0);
-  const basePay = totalHours * rate;
-  const netPay = Math.max(0, basePay + bonus);
-
-  return {
-    worker: w,
-    monthKey,
-    logs,
-    completedShifts,
-    totalMs,
-    totalHours,
-    rate,
-    bonus,
-    basePay,
-    netPay
-  };
-}
-
-function renderPayrollSummary() {
-  const box = document.getElementById("payrollSummaryBox");
-  const wSel = document.getElementById("payWorkerSelect");
-  const mInp = document.getElementById("payMonthInput");
-  if (!box || !wSel || !mInp) return;
-
-  const worker
